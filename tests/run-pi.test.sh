@@ -26,5 +26,5 @@ t default_model_omits_flag 1 grep -qx -- --model args
 t missing_input 2 bash "$S" out3 - prompt nope
 t pi_fails 1 env FAKE=fail bash "$S" out4 - prompt
 t empty_answer 1 env FAKE=empty bash "$S" out5 - prompt
-t no_file_after_failure 1 ls out4 out5
+t no_file_after_failure 0 test ! -e out4 -a ! -e out5
 exit $bad

@@ -34,6 +34,6 @@ t read_only_cannot_write 1 grep -qx -- --write args
 t missing_brief 2 bash "$S" work nope out3
 t codex_fails 1 env FAKE=fail bash "$S" work brief.md out4
 t empty_answer 1 env FAKE=empty bash "$S" work brief.md out5
-t no_file_after_failure 1 ls out4 out5
+t no_file_after_failure 0 test ! -e out4 -a ! -e out5
 t notices_other_agent 3 env FAKE=agent bash "$S" work brief.md out6
 exit $bad
