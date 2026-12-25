@@ -28,19 +28,9 @@ git clone https://github.com/bamzc/owlox.git ~/owlox && bash ~/owlox/install.sh
 
 ## 怎么运作
 
-```mermaid
-flowchart LR
-  You[你] -- 需求 --> Claude
-  Claude -- 方案 --> You
-  You -- 确认 --> Claude
-  Claude -- 任务说明 --> Codex
-  Codex -- 交付 --> Scope[越界检查]
-  Scope --> Verify[Claude 验收]
-  Verify -- 高风险或大任务 --> Review[独立审查]
-  Review -- 问题 --> Verify
-  Verify -- 返工，最多两次 --> Codex
-  Verify -- 汇报 --> You
-```
+<img src="assets/architecture.zh-CN.svg" alt="owlox 架构图" width="100%">
+
+**看蓝线就行**：你的需求到 Claude，任务说明到 Codex，交付经过越界检查再回来。蓝色的框是 owlox 自带的，黄色的由你自己加。
 
 | | |
 |---|---|

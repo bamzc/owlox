@@ -13,6 +13,8 @@ The thinking behind owlox, taken from a personal setup. Use what fits.
 
 ## Three layers
 
+![owlox](../assets/architecture.svg)
+
 | Layer | Holds | Where |
 |---|---|---|
 | Personal | How you like to work | `~/.owlox/team.md`, your global rules |

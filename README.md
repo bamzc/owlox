@@ -28,19 +28,9 @@ Restart Claude Code, open your project and type:
 
 ## How it works
 
-```mermaid
-flowchart LR
-  You -- request --> Claude
-  Claude -- plan --> You
-  You -- approve --> Claude
-  Claude -- brief --> Codex
-  Codex -- delivery --> Scope[Scope check]
-  Scope --> Verify[Claude verifies]
-  Verify -- high-risk or large --> Review[Independent review]
-  Review -- findings --> Verify
-  Verify -- rework, twice at most --> Codex
-  Verify -- report --> You
-```
+<img src="assets/architecture.svg" alt="owlox architecture" width="100%">
+
+**Follow the blue line:** your request goes to Claude, the brief to Codex, and the delivery comes back through the scope check. Blue boxes come with owlox, yellow ones are yours to add.
 
 | | |
 |---|---|
