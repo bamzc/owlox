@@ -116,13 +116,11 @@ git clone https://github.com/bamzc/owlox.git ~/owlox && bash ~/owlox/install.sh
 
 卸载：`/plugin uninstall owlox@owlox`。`~/.cache/owlox` 里的快照可以直接删掉，`~/.owlox` 里你自己的文件不会动。
 
-## 局限
+## 使用前须知
 
-- **早期版本**：脚本有测试，但完整流程的实际使用还不多。
-- 越界检查是脚本，但要由 Claude 去运行。这是一套工作流程，不是安全边界。
-- 查不到被 git 忽略的文件、仓库以外的文件，以及子模块内部的改动。
-- 会同时消耗 Claude 和 Codex 的额度。
-- Windows 没有测试过。
+- **越界检查不是安全边界**：它要由 Claude 去运行，也查不到被 git 忽略的文件（比如 `.env`）、仓库以外的文件和子模块内部的改动。
+- **会同时消耗 Claude 和 Codex 的额度。**
+- **目前是早期版本**：只在 macOS 上用过；Linux 应该能用，但还没实测；Windows 没有测试过。
 
 ## 一起改进
 

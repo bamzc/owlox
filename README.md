@@ -116,13 +116,11 @@ Then this one:
 
 To remove it: `/plugin uninstall owlox@owlox`. Snapshots in `~/.cache/owlox` can be deleted. Your own files in `~/.owlox` are left alone.
 
-## Limits
+## Before you use it
 
-- **Early version.** The scripts have tests; the full workflow has little real-world use so far.
-- The scope check is a script, but Claude has to run it. This is a workflow, not a security boundary.
-- The check cannot see git-ignored files, files outside the repository, or changes inside submodules.
-- It uses both your Claude and Codex quota.
-- Windows is untested.
+- **The scope check is not a security boundary.** Claude has to run it, and it cannot see git-ignored files (such as `.env`), files outside the repository, or changes inside submodules.
+- **It uses both your Claude and Codex quota.**
+- **This is an early version.** Used on macOS so far; Linux should work but has not been tried yet, and Windows is untested.
 
 ## Get involved
 
