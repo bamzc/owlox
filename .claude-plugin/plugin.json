@@ -1,0 +1,8 @@
+{
+  "name": "owlox",
+  "version": "0.1.0",
+  "description": "Claude plans and verifies, Codex writes the code, you approve. Includes a scripted scope check on every delivery.",
+  "author": { "name": "bamzc" },
+  "license": "MIT",
+  "keywords": ["codex", "delegation", "workflow", "code-review"]
+}

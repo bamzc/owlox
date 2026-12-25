@@ -1,0 +1,87 @@
+# owlox
+
+[English](README.md)
+
+猫头鹰看路，牛马干活。Claude 是猫头鹰，Codex 是牛马。
+
+一个 Claude Code 插件：**Claude 出方案和验收，Codex 写代码，你来拍板。**
+
+只有几个 Markdown 文件和一个脚本，没有服务器，也没有后台程序。
+
+```mermaid
+flowchart LR
+  You[你] -- 需求 --> Claude
+  Claude -- 方案 --> You
+  You -- 确认 --> Claude
+  Claude -- 任务说明 --> Codex
+  Codex -- 交付 --> Scope[越界检查]
+  Scope --> Verify[Claude 验收]
+  Verify -- 高风险或大任务 --> Review[独立审查]
+  Review -- 问题 --> Verify
+  Verify -- 返工，最多两次 --> Codex
+  Verify -- 汇报 --> You
+```
+
+## 它多做了什么
+
+- **先定方案**：中等以上的任务，你确认方案后才开始写代码。
+- **越界检查**：用脚本对比 Codex 实际改的文件和允许改的文件。你原有的未提交改动不算在内，Codex 自己提交了也查得到。
+- **独立审查**：高风险或大任务，由没参与写代码的 agent 再查一遍。
+- **知道停**：返工两次还不合格，Claude 就停下来问你。
+- **Git 由你控制**：你不要求，它就不提交、不推送、不合并。
+
+## 安装
+
+需要 Claude Code、git、Node.js 18.18 以上，以及已登录的 Codex。先在 Claude Code 里装 OpenAI 官方的 [Codex 插件](https://github.com/openai/codex-plugin-cc)：
+
+```
+/plugin marketplace add openai/codex-plugin-cc
+/plugin install codex@openai-codex
+/reload-plugins
+/codex:setup
+```
+
+再装这个插件：
+
+```
+/plugin marketplace add bamzc/owlox
+/plugin install owlox@owlox
+/reload-plugins
+```
+
+卸载：`/plugin uninstall owlox@owlox`。快照存在 `~/.cache/owlox`，可以直接删掉。
+
+## 使用
+
+```
+/owlox:team 给订单页加 CSV 导出
+```
+
+只有你输入命令才会启动，说「退出派活模式」就停止。它会用你的语言回复。完整过程见[示例](docs/example.md)（英文）。
+
+可选设置写在 `~/.claude/team.local.md`，直接用自然语言：
+
+```markdown
+- Codex 模型：<模型名>，推理强度 high
+- 最多同时 3 个任务
+- src/billing/ 下的改动都要独立审查
+```
+
+项目里最好有一条能检查全部内容的命令（类型、lint、测试），并写在 `AGENTS.md` 或 `CLAUDE.md` 里。
+
+## 局限
+
+- 越界检查是脚本，但要由 Claude 去运行。这是一套工作流程，不是安全边界。
+- 查不到被 git 忽略的文件、仓库以外的文件，以及子模块内部的改动。
+- 会同时消耗 Claude 和 Codex 的额度。
+- 支持 macOS 和 Linux，Windows 没有测试过。
+- 早期版本：脚本有测试，但完整流程的实际使用还不多。
+
+## 开发
+
+```bash
+bash tests/scope-check.test.sh
+claude --plugin-dir .
+```
+
+MIT 许可证。与 Anthropic、OpenAI 无隶属关系。

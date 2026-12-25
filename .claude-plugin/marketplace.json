@@ -1,0 +1,12 @@
+{
+  "name": "owlox",
+  "description": "Claude plans and verifies, Codex writes the code, you approve.",
+  "owner": { "name": "bamzc" },
+  "plugins": [
+    {
+      "name": "owlox",
+      "source": "./",
+      "description": "Claude plans and verifies, Codex writes the code, you approve."
+    }
+  ]
+}
