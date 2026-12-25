@@ -25,7 +25,7 @@
 
 **When:** after the scope check and the gate pass.
 
-**Who:** a new Claude subagent (`general-purpose`), not a fork, because a fork inherits this conversation's opinions. If Claude wrote the code, use Codex without `--write`.
+**Who:** a new Claude subagent (`general-purpose`), not a fork, because a fork inherits this conversation's opinions. If Claude wrote the code, use `run-codex.sh` with `--read-only`; put the prompt below in a file.
 
 **Give it** the original brief, the directory, the list of changed files and the gate result. Leave out your own opinion and Codex's self-assessment.
 

@@ -22,6 +22,9 @@ If you need to change anything else, do not. Explain why in the report.
 | Criterion | Test that proves it |
 |---|---|
 
+## Do it yourself
+Write the code in this session. Do not start other AI agents or command-line assistants, and do not hand the task on.
+
 ## Before you deliver
 Run: <gate command and affected tests>. Do not commit.
 
@@ -67,8 +70,8 @@ The earlier changes are still in the directory. Build on them. Files changed so 
 | File:line | What goes wrong, and when | How we know it is fixed |
 |---|---|---|
 
-## Leave alone
-Everything that already passed. The allowed paths are unchanged.
+## Leave alone, and do it yourself
+Do not start other AI agents. Everything that already passed. The allowed paths are unchanged.
 
 ## Original brief
 <full text>

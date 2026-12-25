@@ -12,6 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: /bin/bash tests/scope-check.test.sh
       - run: /bin/bash tests/run-pi.test.sh
+      - run: /bin/bash tests/run-codex.test.sh
       - run: node --test tests/audit.test.mjs
       - run: npm run check
         working-directory: examples/shop

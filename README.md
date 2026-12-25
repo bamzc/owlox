@@ -50,6 +50,15 @@ Restart Claude Code, open your project and type:
 
 Nothing starts on its own. Say "leave delegation mode" to stop. See a [walkthrough](docs/example.md).
 
+## Prepare your project
+
+Two things in your project make the biggest difference:
+
+- **[Agent interface](docs/playbook.md#the-agent-interface):** a small table in `AGENTS.md` with the command that must pass, the risky areas and what not to touch.
+- **[Knowledge base](docs/playbook.md#the-knowledge-base):** short notes on what the code cannot show, such as business rules and traps. Claude reads the relevant ones before planning and proposes new ones afterwards.
+
+owlox works without them, but it has to guess more. See both in the [sample project](examples/shop/AGENTS.md).
+
 ## Make it yours
 
 ```
@@ -59,7 +68,8 @@ Nothing starts on its own. Say "leave delegation mode" to stop. See a [walkthrou
 
 <project>/.owlox/<task>/   created per task, ignored by git
 ├── brief.md               what Codex was asked to do
-└── report.md              what was delivered and verified
+├── delivery-1.md          what Codex returned
+└── report.md              what was verified, and the result
 ```
 
 **Settings.** For example, in `team.md`:
@@ -123,6 +133,7 @@ Used it on a real task? A [field report](https://github.com/bamzc/owlox/issues/n
 ```bash
 bash tests/scope-check.test.sh
 bash tests/run-pi.test.sh
+bash tests/run-codex.test.sh
 node --test tests/audit.test.mjs
 claude --plugin-dir .
 ```

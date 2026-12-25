@@ -42,6 +42,16 @@ A small table in the project's `AGENTS.md`. Any agent can read it and know how t
 | Parallel setup | Install dependencies after creating a worktree |
 ```
 
+How to fill it in:
+
+- **Gate:** one command that must pass. For writing or research, a checklist works too.
+- **Extra verification:** what the gate does not prove, and when it is needed.
+- **Works offline / Needs network:** Codex's sandbox usually has no network, so this decides who runs what. Passing against mock data is not proof that the real backend works.
+- **High-risk areas:** name modules or folders, not "be careful". These get an independent review.
+- **Knowledge:** the path of the index, so agents read only what they need.
+- **Do not touch:** exact paths, such as lockfiles, build config and CI scripts.
+- **Parallel setup:** what a fresh worktree lacks, such as dependencies or local config. Write "None" if nothing.
+
 A row you cannot fill in shows you what to build next.
 
 ## The knowledge base

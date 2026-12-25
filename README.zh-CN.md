@@ -50,6 +50,15 @@ git clone https://github.com/bamzc/owlox.git ~/owlox && bash ~/owlox/install.sh
 
 你不输入命令，它不会自己启动。说「退出派活模式」就停止。完整过程见[示例](docs/example.md)（英文）。
 
+## 准备你的项目
+
+项目里有这两样，效果差别最大：
+
+- **[Agent 工作接口](docs/playbook.zh-CN.md#agent-工作接口)**：`AGENTS.md` 里的一张小表，写清哪条命令必须通过、哪里风险高、哪里不能碰。
+- **[知识库](docs/playbook.zh-CN.md#知识库)**：代码里看不出来的东西，比如业务口径和踩过的坑。Claude 定方案前先读相关的，做完再提议补充。
+
+没有也能用，只是 Claude 要多猜一些。两样都可以看[示例项目](examples/shop/AGENTS.md)。
+
 ## 变成你自己的
 
 ```
@@ -59,7 +68,8 @@ git clone https://github.com/bamzc/owlox.git ~/owlox && bash ~/owlox/install.sh
 
 <项目>/.owlox/<任务>/       每个任务自动建，git 会忽略
 ├── brief.md               交给 Codex 的任务说明
-└── report.md              交付和验收结果
+├── delivery-1.md          Codex 交回的报告
+└── report.md              验收结果
 ```
 
 **设置**：比如在 `team.md` 里写：
@@ -123,6 +133,7 @@ git clone https://github.com/bamzc/owlox.git ~/owlox && bash ~/owlox/install.sh
 ```bash
 bash tests/scope-check.test.sh
 bash tests/run-pi.test.sh
+bash tests/run-codex.test.sh
 node --test tests/audit.test.mjs
 claude --plugin-dir .
 ```

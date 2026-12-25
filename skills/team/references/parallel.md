@@ -13,14 +13,12 @@ git worktree add -b agent/<task> ../<project>.worktrees/<task> HEAD
 - Follow the project's own setup for dependencies and local files. Ask before copying `.env` files.
 - Run `scope-check.sh start` in each worktree.
 
-The rescue subagent works in the current directory, so call the plugin's script directly for a worktree:
+Dispatch each one with its own directory, each as a background Bash call:
 
 ```bash
-CFG="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
-COMPANION=$(ls -td "$CFG"/plugins/cache/openai-codex/codex/*/scripts/codex-companion.mjs 2>/dev/null | head -1)
-node "$COMPANION" task --background --fresh --write --cwd <worktree> < <project>/.owlox/<task>/brief.md
+run-codex.sh <worktree> <project>/.owlox/<task>/brief.md <project>/.owlox/<task>/delivery-1.md
 ```
 
-If `COMPANION` is empty, stop and tell the user. Keep a table of task, worktree, branch, job ID and status. Verify each task as soon as it finishes.
+Keep a table of task, worktree, branch and status. Verify each task as soon as it finishes.
 
 When done, give the user the paths, branches and a suggested merge order. After they have merged, and with their agreement: `scope-check.sh clean`, `git worktree remove`, then `git branch -d`.

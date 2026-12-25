@@ -41,11 +41,13 @@ text{font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei","Segoe UI",Helve
 <rect x="268" y="406" width="152" height="92" rx="8" class="a" stroke-dasharray="5 4"/><text x="344" y="436" class="t c">Pi · helper</text><text x="344" y="459" class="s c">optional · no tools</text><text x="344" y="480" class="s c">any model</text>
 
 <rect x="740" y="20" width="220" height="480" rx="10" class="g"/><text x="754" y="43" class="t">Your project</text>
-<rect x="754" y="122" width="192" height="60" rx="6" class="p"/><text x="766" y="147" class="m">AGENTS.md</text><text x="766" y="168" class="s">how to work here</text>
+<rect x="754" y="122" width="192" height="60" rx="6" class="p"/><text x="766" y="147" class="m">AGENTS.md</text><text x="766" y="168" class="s">agent interface, how to work</text>
+<rect x="754" y="192" width="192" height="52" rx="6" class="p"/><text x="766" y="213" class="t">Knowledge base</text><text x="766" y="233" class="m">docs/knowledge/</text>
 <rect x="754" y="56" width="192" height="50" rx="6" class="b"/><text x="766" y="86" class="t">Gate · tests</text>
 <rect x="754" y="254" width="192" height="76" rx="6" class="own"/><text x="766" y="277" class="t">Task files</text><text x="766" y="297" class="m">.owlox/&lt;task&gt;/</text><text x="766" y="317" class="s">brief.md · report.md</text>
 <rect x="764" y="386" width="182" height="70" rx="6" class="b"/><rect x="759" y="391" width="182" height="70" rx="6" class="b"/><rect x="754" y="396" width="182" height="70" rx="6" class="p"/><text x="766" y="425" class="m">worktree</text><text x="766" y="447" class="s">one per parallel task</text>
 <text x="850" y="488" class="s c">You commit and merge</text>
 <path d="M651 152H751" class="l"/><text x="701" y="143" class="c">read</text>
+<path d="M651 180H706V218H751" class="l"/><text x="700" y="212" class="e">read, add</text>
 <path d="M651 436H751" class="l"/><text x="701" y="455" class="c">edit, test</text>
 </svg>
