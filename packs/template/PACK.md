@@ -2,6 +2,9 @@
 
 **Applies to:** <which projects or tasks; be specific, so it is not used everywhere>
 
+## Skills
+- <kind of task>: `<skill name>`, <where to get it>
+
 ## Rules
 - <what must or must not be done, and why>
 

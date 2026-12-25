@@ -72,6 +72,8 @@ git clone https://github.com/bamzc/owlox.git ~/owlox && bash ~/owlox/install.sh
 
 **[扩展包](docs/packs.zh-CN.md)**：把团队规范、高风险区域和踩过的坑接进来，不用改 owlox。公司的包放私有仓库。可以从[模板](packs/template/PACK.md)或[前端示例](packs/web-frontend/PACK.md)开始。
 
+**[示例](examples/README.md)**：一家虚构公司的完整配置，加一个能马上拿来试的小项目。
+
 **[实战手册](docs/playbook.zh-CN.md)**：owlox 背后的架构，讲怎么让项目适合 agent 干活、怎么用知识库积累经验，以及该放手到什么程度。
 
 **助理（可选）**：[Pi](https://github.com/earendil-works/pi) 可以帮忙做杂活，比如整理日志、校对文档，用什么模型你来选。它没有任何工具，只能看到交给它的文件，这些内容会发给你选的模型服务商。运行 `bash ~/owlox/install.sh --with-pi` 加装，然后说「让 Pi 整理一下这些报错」。

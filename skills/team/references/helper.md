@@ -8,6 +8,8 @@ Use it only when the user asks, or when `team.md` says which jobs go to Pi. You 
 
 ## Run
 
+If `team.md` describes its own way to call Pi, use that. Otherwise:
+
 Write the prompt to a file, then, with `run-pi.sh` in the skill's `scripts/` directory:
 
 ```bash
