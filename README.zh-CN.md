@@ -74,6 +74,8 @@ git clone https://github.com/bamzc/owlox.git ~/owlox && bash ~/owlox/install.sh
 
 **[实战手册](docs/playbook.zh-CN.md)**：owlox 背后的架构，讲怎么让项目适合 agent 干活，以及该放手到什么程度。
 
+**助理（可选）**：[Pi](https://github.com/earendil-works/pi) 可以帮忙做杂活，比如整理日志、校对文档，用什么模型你来选。它没有任何工具，只能看到交给它的文件，这些内容会发给你选的模型服务商。运行 `bash ~/owlox/install.sh --with-pi` 加装，然后说「让 Pi 整理一下这些报错」。
+
 ## 安装说明
 
 脚本会装好 Codex 命令行工具、OpenAI 官方的 [Codex 插件](https://github.com/openai/codex-plugin-cc)和 owlox。已有的会跳过，需要时会打开 Codex 登录。它不改你的规则、skill 和模型设置。装完别删 `~/owlox`，Claude Code 要从这里读取插件。
@@ -110,10 +112,15 @@ git clone https://github.com/bamzc/owlox.git ~/owlox && bash ~/owlox/install.sh
 - 会同时消耗 Claude 和 Codex 的额度。
 - Windows 没有测试过。
 
+## 一起改进
+
+用它跑过真实任务？写一份[使用反馈](https://github.com/bamzc/owlox/issues/new?template=field-report.yml)，下一步做什么由它决定。另见[路线图](ROADMAP.md)和[参与方式](CONTRIBUTING.md)（英文），欢迎贡献扩展包。
+
 ## 开发
 
 ```bash
 bash tests/scope-check.test.sh
+bash tests/run-pi.test.sh
 node --test tests/audit.test.mjs
 claude --plugin-dir .
 ```

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Install owlox and what it needs: the Codex CLI, OpenAI's Codex plugin, and owlox itself.
+# With --with-pi it also installs Pi, the optional helper.
 # Skips anything already installed. Does not touch your rules, skills or model settings.
 # Uses the Claude config directory in $CLAUDE_CONFIG_DIR, or ~/.claude when unset.
 set -euo pipefail
@@ -16,6 +17,8 @@ main() {
     has_plugin "$1@$2" || die "plugin is not listed after install: $1"
   }
 
+  local with_pi=0
+  case ${1:-} in '') ;; --with-pi) with_pi=1 ;; *) die 'usage: install.sh [--with-pi]' ;; esac
   command -v git >/dev/null || die 'git is missing'
   command -v claude >/dev/null || die 'Claude Code is missing: https://code.claude.com/docs'
   command -v node >/dev/null || die 'Node.js 18.18 or later is missing: https://nodejs.org'
@@ -44,6 +47,16 @@ main() {
     say 'Codex needs you to log in:'
     codex login </dev/tty || die 'login did not finish; run: codex login'
   else say 'TO DO    log in to Codex: codex login'; fi
+
+  if [[ $with_pi == 1 ]]; then
+    if command -v pi >/dev/null; then say 'ok       Pi'; else
+      node -e 'const [a,b]=process.versions.node.split(".").map(Number); process.exit(a>22||(a===22&&b>=19)?0:1)' ||
+        die "owlox is installed, but Pi needs Node.js 22.19 or later, found $(node -v)"
+      say 'install  Pi (npm install -g @earendil-works/pi-coding-agent)'
+      npm install -g @earendil-works/pi-coding-agent </dev/null || die 'owlox is installed, but Pi is not'
+      say 'TO DO    run pi once and set up a model'
+    fi
+  fi
 
   printf '%s\n' '' 'Done. Restart Claude Code (or run /reload-plugins), then:' '  /owlox:team <your task>'
 }

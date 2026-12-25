@@ -1,0 +1,11 @@
+name: Idea / 想法
+description: A problem worth solving / 值得解决的问题
+labels: [idea]
+body:
+  - type: textarea
+    id: problem
+    attributes: { label: "What happened that made you want this? / 遇到了什么事，才想要它？", description: "A real situation helps more than a feature name. / 真实场景比功能名更有用。" }
+    validations: { required: true }
+  - type: textarea
+    id: idea
+    attributes: { label: "Your idea / 你的想法" }

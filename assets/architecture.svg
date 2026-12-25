@@ -36,7 +36,9 @@ text{font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei","Segoe UI",Helve
 <path d="M412 253V197" class="l"/><text x="420" y="229">findings</text>
 
 <path d="M241 150H327" class="l"/><text x="284" y="141" class="c">rules</text>
-<path d="M241 340H286V178H327" class="l"/><text x="248" y="358">settings, packs</text>
+<path d="M241 340H286V178H327" class="l"/><text x="246" y="358">settings,</text><text x="246" y="375">packs</text>
+<path d="M329 187H306V403" class="l" stroke-dasharray="5 4"/><text x="314" y="386">odd jobs, if you ask</text>
+<rect x="268" y="406" width="152" height="92" rx="8" class="a" stroke-dasharray="5 4"/><text x="344" y="436" class="t c">Pi · helper</text><text x="344" y="459" class="s c">optional · no tools</text><text x="344" y="480" class="s c">any model</text>
 
 <rect x="740" y="20" width="220" height="480" rx="10" class="g"/><text x="754" y="43" class="t">Your project</text>
 <rect x="754" y="122" width="192" height="60" rx="6" class="p"/><text x="766" y="147" class="m">AGENTS.md</text><text x="766" y="168" class="s">how to work here</text>

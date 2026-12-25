@@ -1,0 +1,16 @@
+name: Bug / 问题
+description: Something does not work / 有东西不能用
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: "What happened, and what did you expect? / 发生了什么，本来应该怎样？", description: "Leave out private code and keys. / 请去掉私有代码和密钥。" }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: "How to reproduce / 怎么重现" }
+    validations: { required: true }
+  - type: input
+    id: env
+    attributes: { label: "OS, Claude Code, Codex and plugin versions / 系统和各工具版本" }
+    validations: { required: true }

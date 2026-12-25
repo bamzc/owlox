@@ -74,6 +74,8 @@ Nothing starts on its own. Say "leave delegation mode" to stop. See a [walkthrou
 
 **[Playbook](docs/playbook.md).** The architecture behind owlox: how to prepare a project for agents, and how much to hand over.
 
+**Helper (optional).** [Pi](https://github.com/earendil-works/pi) can take odd jobs such as sorting logs or proofreading, on whichever model you choose. It gets no tools and sees only the files it is given; those go to the provider you picked. Add it with `bash ~/owlox/install.sh --with-pi`, then say "let Pi sort these failures".
+
 ## Install details
 
 The script installs the Codex CLI, OpenAI's [Codex plugin](https://github.com/openai/codex-plugin-cc) and owlox. It skips what you already have and starts the Codex login if needed. It does not touch your rules, skills or model settings. Keep the `~/owlox` folder: Claude Code reads the plugin from it.
@@ -110,10 +112,15 @@ To remove it: `/plugin uninstall owlox@owlox`. Snapshots in `~/.cache/owlox` can
 - It uses both your Claude and Codex quota.
 - Windows is untested.
 
+## Get involved
+
+Used it on a real task? A [field report](https://github.com/bamzc/owlox/issues/new?template=field-report.yml) decides what comes next. See the [roadmap](ROADMAP.md) and [how to contribute](CONTRIBUTING.md); new packs are welcome.
+
 ## Development
 
 ```bash
 bash tests/scope-check.test.sh
+bash tests/run-pi.test.sh
 node --test tests/audit.test.mjs
 claude --plugin-dir .
 ```
