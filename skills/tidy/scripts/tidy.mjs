@@ -77,7 +77,7 @@ const isIntact = (text) => {
 function requireOwn(file, other) {
   if (!lstat(file)?.isSymbolicLink()) return;
   if (other && real(file) && real(file) === real(other) && !lstat(other).isSymbolicLink()) return;
-  refuse(`${show(file)} is a link, so another setup manages it. Change it there instead`);
+  refuse(`${show(file)} is a link, so another setup manages it. Change it there, or take it over with rules.takeOver`);
 }
 
 // Turn a plan into changes: [{ path, type, ... }]. Reads only.
@@ -96,9 +96,11 @@ function build(planFile) {
     }
     if (/(?:^|\s)@[\w~./-]+\.md\b/m.test(draft.shared + "\n" + draft.codex)) refuse("shared and codex drafts cannot use @imports; Codex does not follow them");
     if (/(?:^|\s)@(?!~\/|\/)[\w./-]+\.md\b/m.test(draft.claude)) refuse("the claude draft has a relative @import, which breaks when moved; start it with ~/");
-    requireOwn(claudeFile, codexFile);
+    const links = [claudeFile, ...(hasCodex ? [codexFile] : [])].filter((f) => lstat(f)?.isSymbolicLink());
+    if (plan.rules.takeOver === true) for (const f of links) notes.push(`${show(f)} stops being a link to ${show(real(f) ?? fs.readlinkSync(f))}; that file is not deleted, but its own setup may put the link back`);
+    else requireOwn(claudeFile, codexFile);
     if (hasCodex) {
-      requireOwn(codexFile, claudeFile);
+      if (plan.rules.takeOver !== true) requireOwn(codexFile, claudeFile);
       if (read(path.join(codex, "AGENTS.override.md")).trim()) refuse(`${show(codex)}/AGENTS.override.md replaces AGENTS.md; merge or remove it first`);
     } else notes.push("Codex has no config folder here, so no AGENTS.md is written");
     const kept = new Set(Object.values(draft).flatMap((t) => t.split("\n").map(ruleKey)));

@@ -12,6 +12,8 @@
 
 The owl sees far, so it plans and keeps watch: that is Claude. The ox puts its head down and works: that is Codex. owlox is a small Claude Code plugin that makes them a team. No server, no background process.
 
+**[Watch the demo](assets/demo.zh-CN.mp4)** (78 seconds, no sound, Chinese captions), based on a real run.
+
 ## Quick start
 
 You need Claude Code, git, Node.js 18.18+ and a ChatGPT account or OpenAI API key.
@@ -70,7 +72,7 @@ If your rules and skills have piled up over time, `/owlox:tidy fix` can:
 - **Remove broken links**
 - **Add a reminder** (optional) to your global `CLAUDE.md`, so Claude asks whether to use `/owlox:team` for bigger tasks. It never starts by itself. `/owlox:tidy on` and `off` change only this
 
-You decide every contradiction. It leaves alone plugins, skills cloned from other repositories, keys and model settings, and stops if a file is already linked from another setup such as dotfiles.
+You decide every contradiction. It leaves alone plugins, skills cloned from other repositories, keys and model settings, and does not take over rules linked from another setup, such as dotfiles, unless you agree.
 
 Afterwards, edit your rules in `~/.owlox/rules/` and run `/owlox:tidy sync` so that Codex gets them too.
 

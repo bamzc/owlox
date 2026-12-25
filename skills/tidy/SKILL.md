@@ -42,7 +42,7 @@ Reply in the user's language. Scripts are in `${CLAUDE_SKILL_DIR}/scripts/`; run
    }
    ```
 
-   - `rules`: three drafts that together hold every rule from the global `CLAUDE.md` and `AGENTS.md`. Shared is what both should follow. Move rules word for word unless the user agreed to a change; a rule that only one tool had stays with that tool unless the user wants it shared. Drafts may be empty. Leave out `rules` if there is nothing to merge.
+   - `rules`: three drafts that together hold every rule from the global `CLAUDE.md` and `AGENTS.md`. Shared is what both should follow. Move rules word for word unless the user agreed to a change; a rule that only one tool had stays with that tool unless the user wants it shared. Drafts may be empty. Leave out `rules` if there is nothing to merge. If a rule file is a link into another setup (such as dotfiles), explain that this setup may put its link back, and add `"takeOver": true` inside `rules` only if the user wants owlox to manage the rules from now on.
    - `skills`: `keep` is the copy to keep; it moves to `~/.owlox/skills/` and every copy becomes a link. Add `"replaceDifferent": true` only when the user picked this copy over a different one.
 3. **Preview.** Run `tidy.mjs preview ~/.owlox/plan/plan.json`. Show the changes, the drafts and every note. "Reworded or dropped" lines must all be ones the user agreed to; otherwise fix the draft.
 4. **Apply** only after the user has said yes to this preview: `tidy.mjs apply ~/.owlox/plan/plan.json <code>`.

@@ -177,3 +177,14 @@ test("an undo that fails half way changes nothing and can be repeated", { skip: 
   assert.ok(h.run("tidy.mjs", "undo").ok);
   assert.deepEqual(state(h.home), start);
 });
+test("takes over linked rules only when asked, without changing their source", (t) => {
+  const h = setup(t, { "dot/CLAUDE.md": "- one\n", ".codex/x": "", ".owlox/plan/shared.md": "- one\n", ".owlox/plan/claude.md": "", ".owlox/plan/codex.md": "" }, { ".claude/CLAUDE.md": "../dot/CLAUDE.md" });
+  const before = state(h.home);
+  assert.match(h.preview({ rules }).out, /another setup manages it/);
+  assert.match(h.preview({ rules: { ...rules, takeOver: true } }).out, /stops being a link to ~\/dot\/CLAUDE\.md/);
+  assert.ok(h.apply({ rules: { ...rules, takeOver: true } }).ok);
+  assert.match(h.read(".claude/CLAUDE.md"), /^@~/);
+  assert.equal(h.read("dot/CLAUDE.md"), "- one\n");
+  assert.ok(h.run("tidy.mjs", "undo").ok);
+  assert.deepEqual(state(h.home), before);
+});

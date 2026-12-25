@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>owlox demo</title>
+<style>
+:root{--night:#16213a;--deep:#0f1830;--panel:#1f2d4f;--line:#35487a;--text:#fff;--soft:#c5d0e8;--gold:#f2a33a;--cream:#ecd3ac;--green:#6fd3a0;--red:#ff8272}
+*{box-sizing:border-box;margin:0}
+body{background:var(--deep);overflow:hidden;font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;color:var(--text)}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--night);overflow:hidden}
+.scene,.abs{position:absolute}.scene{inset:0;visibility:hidden}
+.c{left:0;right:0;text-align:center}
+h1{font-size:120px;font-weight:700;letter-spacing:-1px;line-height:1.2}
+h2{font-size:68px;font-weight:700;line-height:1.25}
+b{color:var(--gold);font-weight:inherit}
+.sub{font-size:42px;color:var(--soft);line-height:1.5}
+.step{left:120px;top:84px}
+.panel{position:absolute;background:var(--panel);border-radius:24px;padding:40px 48px}
+.mono{font-family:Menlo,"SF Mono",monospace;font-size:34px;line-height:1.7;white-space:pre}
+.term{background:var(--deep)}
+.row{display:block;font-size:38px;line-height:1.75}
+.tag{display:inline-block;font-size:30px;color:var(--soft)}
+.g{color:var(--green)}.r{color:var(--red)}.o{color:var(--gold)}.s{color:var(--soft)}
+.you{background:var(--gold);color:var(--night);border-radius:28px 28px 6px 28px;padding:22px 40px;font-size:40px;font-weight:600}
+.chip{position:absolute;left:0;top:0;width:500px;height:92px;border-radius:16px;background:var(--panel);display:flex;align-items:center;padding:0 28px;font-size:30px;font-family:Menlo,"PingFang SC",monospace;white-space:nowrap}
+#note{left:120px;bottom:40px;font-size:26px;color:#93a3c9}
+#bar{left:0;bottom:0;height:8px;background:var(--gold)}
+svg{overflow:visible}
+</style></head><body><div id="stage">
+<svg width="0" height="0" style="position:absolute"><defs>
+<g id="owl"><path d="M-54-74-34-54h68l20-20v84a54 62 0 0 1-108 0z" fill="#b98a5a"/><path d="M-54 0q-16 34 10 58l12-14zM54 0q16 34-10 58l-12-14z" fill="#8f6640"/><ellipse cy="34" rx="32" ry="36" fill="#ecd3ac"/><circle cx="-23" cy="-22" r="25" fill="#fff"/><circle cx="23" cy="-22" r="25" fill="#fff"/><g class="eyes"><circle cx="-19" cy="-22" r="12" fill="#16213a"/><circle cx="27" cy="-22" r="12" fill="#16213a"/><circle cx="-15" cy="-26" r="4" fill="#fff"/><circle cx="31" cy="-26" r="4" fill="#fff"/></g><path d="M-8-6h16L0 10z" fill="#f2a33a"/><path d="M-20 70v10M-10 70v10M10 70v10M20 70v10" stroke="#f2a33a" stroke-width="6" stroke-linecap="round"/></g>
+<g id="ox"><path d="M-44-42q-46-4-42-46 14 24 50 22zM44-42q46-4 42-46-14 24-50 22z" fill="#ecd3ac"/><path d="M-48-28q-34-6-40 16 22 14 44 2zM48-28q34-6 40 16-22 14-44 2z" fill="#7a5238"/><path d="M-50-40q50-30 100 0l-8 72h-84z" fill="#96684a"/><path d="M-18-56q18 12 36 0l-6 30h-24z" fill="#5c3c28"/><circle cx="-24" cy="-10" r="7" fill="#0f1830"/><circle cx="24" cy="-10" r="7" fill="#0f1830"/><rect x="-46" y="18" width="92" height="54" rx="27" fill="#ecc3a4"/><ellipse cx="-18" cy="42" rx="6" ry="8" fill="#7a5238"/><ellipse cx="18" cy="42" rx="6" ry="8" fill="#7a5238"/><path d="M-12 58a12 11 0 0 0 24 0" fill="none" stroke="#f2a33a" stroke-width="5"/></g>
+</defs></svg>
+
+<!-- data-s: scene start,end. data-a: appears at (seconds from scene start). data-z: disappears at. data-type: typed, characters per second -->
+<div class="scene" data-s="0,6">
+  <div class="panel abs" data-a=".3" style="left:460px;top:240px;width:1000px"><span class="tag">AI</span><span class="row" style="font-size:52px">搞定了，测试全部通过 <span class="g">✓</span></span></div>
+  <div class="abs c" data-a="2" style="top:560px"><h1>你敢<b>直接用</b>吗？</h1></div>
+</div>
+
+<div class="scene" data-s="6,13">
+  <div class="abs c" data-a="0" style="top:130px"><h2>让 AI 写代码，最怕这三件事</h2></div>
+  <div class="panel" data-a=".8" style="left:120px;top:360px;width:530px;height:360px"><h2 class="r">乱改</h2><p class="sub" style="margin-top:36px">让它加个导出，它顺手改了别的文件</p></div>
+  <div class="panel" data-a="2.2" style="left:695px;top:360px;width:530px;height:360px"><h2 class="r">瞎猜</h2><p class="sub" style="margin-top:36px">退款该算正数还是负数？它没问，自己定了</p></div>
+  <div class="panel" data-a="3.6" style="left:1270px;top:360px;width:530px;height:360px"><h2 class="r">漏测</h2><p class="sub" style="margin-top:36px">测试全过，但关键情况根本没测到</p></div>
+</div>
+
+<div class="scene" data-s="13,19.5">
+  <svg class="abs" data-a="0" data-fx="left" style="left:400px;top:330px" width="1" height="1"><use href="#owl" transform="scale(2.5)"/></svg>
+  <svg class="abs" data-a=".4" data-fx="right" style="left:1530px;top:330px" width="1" height="1"><use href="#ox" transform="scale(2.4)"/></svg>
+  <div class="abs c" data-a=".8" style="top:215px;font-size:190px;font-weight:800;line-height:1.2;font-family:ui-rounded,'SF Pro Rounded',sans-serif">owl<b>ox</b></div>
+  <div class="abs c" data-a="1.6" style="top:620px"><h2>猫头鹰看路，牛马干活</h2></div>
+  <div class="abs c sub" data-a="2.6" style="top:760px;font-size:48px">Claude 出方案、做验收　·　Codex 写代码　·　<b>你拍板</b></div>
+</div>
+
+<div class="scene" data-s="19.5,30.5">
+  <div class="abs step" data-a="0"><h2>先定方案，<b>你点头才动手</b></h2></div>
+  <div class="panel term" data-a=".2" style="left:120px;top:220px;width:1680px;padding:28px 48px"><span class="mono" style="font-size:42px"><span class="o">&gt; </span><span data-type="16" data-a=".6">/owlox:team 给订单加 CSV 导出</span></span></div>
+  <div class="panel" id="plan" data-a="2.6" style="left:120px;top:380px;width:1240px;height:480px"><style>#plan .row{font-size:44px;line-height:1.95}</style><span class="tag">Claude 的方案</span>
+    <span class="row" data-a="3.1">退款导出为<b>负数</b><span class="s">　← 知识库：财务要整列求和</span></span>
+    <span class="row" data-a="4">以 = 开头的文字要处理<span class="s">　← 知识库：防止变成公式</span></span>
+    <span class="row" data-a="4.9">只允许改 <b>2 个文件</b></span>
+    <span class="row" data-a="5.8">要你定：金额用元还是分？</span></div>
+  <svg class="abs" data-a="2.6" data-fx="right" style="left:1600px;top:590px" width="1" height="1"><use href="#owl" transform="scale(1.9)"/></svg>
+  <div class="abs you" data-a="7.4" style="right:120px;top:890px">用元，两位小数。开始吧</div>
+</div>
+
+<div class="scene" data-s="30.5,37.5">
+  <div class="abs step" data-a="0"><h2>Codex <b>埋头写代码</b></h2></div>
+  <svg class="abs" data-a="0" style="left:310px;top:570px" width="1" height="1"><use id="oxwork" href="#ox" transform="scale(2.4)"/></svg>
+  <div class="panel term" data-a=".3" style="left:620px;top:250px;width:1180px;height:640px"><span class="tag mono" style="font-size:28px">src/orders.js</span><div class="mono" data-type="75" data-a=".8">export function ordersToCsv(list) {
+  const rows = list.map((order) =&gt; [
+    escapeText(order.id),
+    escapeText(order.customer),
+    escapeText(order.note),
+    formatAmount(order.amount, …),
+    escapeText(order.status),
+  ]);
+  …</div></div>
+</div>
+
+<div class="scene" data-s="37.5,43.5">
+  <div class="abs step" data-a="0"><h2>脚本核对：<b>有没有乱改</b></h2></div>
+  <div class="panel term" data-a=".3" style="left:120px;top:290px;width:1680px;height:500px;padding:56px 64px"><div class="mono" style="font-size:44px"><span class="s">$ </span><span data-type="34" data-a=".6">scope-check.sh check . orders-csv</span>
+<span data-a="1.9"><span class="g">ok</span>            src/orders.js</span>
+<span data-a="2.2"><span class="g">ok</span>            test/orders.test.js</span>
+<span data-a="2.7">2 changed, <span class="g">0 out of scope</span></span></div></div>
+  <div class="abs sub" data-a="3.3" style="left:120px;top:840px">比对的是实际改动，不是听它自己说</div>
+</div>
+
+<div class="scene" data-s="43.5,54.5">
+  <div class="abs step" data-a="0"><h2>再换一个没参与的 AI <b>挑毛病</b></h2></div>
+  <div class="panel" data-a=".5" style="left:120px;top:250px;width:800px;height:300px"><span class="tag">测试结果</span><h2 class="g" style="margin-top:20px;font-size:84px">全部通过 ✓</h2></div>
+  <div class="panel" data-a="2" style="left:1000px;top:250px;width:800px;height:300px;background:#4a2b3d"><span class="tag">独立审查</span><h2 class="r" style="margin-top:20px;font-size:84px">2 处漏测</h2></div>
+  <div class="abs" data-a="3.3" style="left:120px;top:610px"><span class="row" style="font-size:46px">故意删掉其中一种换行的处理，测试居然<span class="r">照样全过</span></span></div>
+  <div class="panel" data-a="5.6" style="left:120px;top:740px;width:1680px;height:170px;display:flex;align-items:center;justify-content:space-between;font-size:46px;font-weight:600"><span>退回 Codex</span><span class="o" data-a="6.2">→</span><span data-a="6.4">补上测试</span><span class="o" data-a="7">→</span><span data-a="7.2">再审一次</span><span class="o" data-a="7.8">→</span><span class="g" data-a="8">11 个测试通过 ✓</span></div>
+</div>
+
+<div class="scene" data-s="54.5,61">
+  <div class="abs step" data-a="0"><h2>到你手里的，是<b>查过的结果</b></h2></div>
+  <div class="panel term" data-a=".4" style="left:120px;top:250px;width:1080px;height:560px;padding:48px"><span class="tag mono" style="font-size:28px">导出的 CSV</span><div class="mono" style="font-size:33px;line-height:2.1;margin-top:20px">id,customer,note,amount,status
+A-1,Lin,,12.50,paid
+A-2,"Smith, Jo","said ""thanks""",<span class="o">-9.90</span>,refunded
+A-3,Chen,<span class="o">'=1+1</span>,400.00,paid</div></div>
+  <div class="abs" style="left:1280px;top:290px">
+    <h2 data-a="1.4" style="font-size:54px;margin-bottom:56px"><span class="g">✓</span> 没有乱改文件</h2>
+    <h2 data-a="2" style="font-size:54px;margin-bottom:56px"><span class="g">✓</span> 业务规则没猜错</h2>
+    <h2 data-a="2.6" style="font-size:54px;margin-bottom:56px"><span class="g">✓</span> 漏测已补上</h2>
+    <h2 data-a="3.2" style="font-size:54px"><span class="g">✓</span> 提交由你决定</h2></div>
+</div>
+
+<div class="scene" data-s="61,71.5" id="tidy">
+  <div class="abs step" data-a="0"><h2 data-z="4.4">全局配置<span class="r">越攒越乱</span>？</h2></div>
+  <div class="abs step" data-a="4.5"><h2><b>/owlox:tidy fix</b> 帮你理顺</h2></div>
+  <div class="abs" data-a="5.6" style="left:120px;top:260px"><h2 style="font-size:46px">规则：共用的只留一份</h2></div>
+  <div class="abs" data-a="5.9" style="left:710px;top:260px"><h2 style="font-size:46px">skill：一份，两边共用</h2></div>
+  <div class="abs" data-a="6.2" style="left:1300px;top:260px"><h2 style="font-size:46px">失效链接：清掉</h2></div>
+  <div id="chips"></div>
+  <div class="abs c" data-a="7.2" style="top:830px;font-size:48px;font-weight:600">先看预览　<b>→</b>　自动备份　<b>→</b>　再改动　<b>→</b>　随时能撤销</div>
+</div>
+
+<div class="scene" data-s="71.5,78">
+  <svg class="abs" data-a="0" data-fx="left" style="left:560px;top:250px" width="1" height="1"><use href="#owl" transform="scale(1.7)"/></svg>
+  <svg class="abs" data-a=".2" data-fx="right" style="left:1360px;top:255px" width="1" height="1"><use href="#ox" transform="scale(1.6)"/></svg>
+  <div class="abs c" data-a=".3" style="top:160px;font-size:150px;font-weight:800;line-height:1.2;font-family:ui-rounded,'SF Pro Rounded',sans-serif">owl<b>ox</b></div>
+  <div class="abs c" data-a=".9" style="top:440px"><h2>放心让 AI 干活</h2></div>
+  <div class="panel term" data-a="1.6" style="left:210px;top:600px;width:1500px;text-align:center"><div class="mono" style="font-size:36px">git clone https://github.com/bamzc/owlox.git ~/owlox
+bash ~/owlox/install.sh</div></div>
+  <div class="abs c sub" data-a="2.3" style="top:850px">装好后，在你的项目里输入 <b>/owlox:team</b></div>
+</div>
+<div class="abs" id="note"></div><div class="abs" id="bar"></div>
+</div>
+<script>
+const $$=(s,r=document)=>[...r.querySelectorAll(s)], clamp=x=>Math.max(0,Math.min(1,x)), ease=x=>1-Math.pow(1-clamp(x),4);
+const scenes=$$(".scene").map(el=>{const [s,e]=el.dataset.s.split(",").map(Number);return{el,s,e}});
+const DURATION=scenes.at(-1).e; window.DURATION=DURATION;
+// Tidy scene: chips start scattered, then fall into columns or leave.
+const chips=[["~/.claude/CLAUDE.md",150,300,-7,120,370],["~/.codex/AGENTS.md",1180,330,6,120,490],["同一条规则 ×2",690,470,4,120,610,"r"],["~/.claude/skills/review",210,640,5,710,370],["~/.codex/skills/review",1150,650,-6,710,490],["deploy → 已失效",660,790,-3,1300,370,"r"]]
+ .map(([t,x,y,r,X,Y,c],i)=>{const d=document.createElement("div");d.className="chip "+(c||"");d.innerHTML=`<span></span>`;d.firstChild.textContent=t;document.getElementById("chips").append(d);return{d,x,y,r,X,Y,i,t}});
+$$("[data-type]").forEach(el=>{el._t=el.textContent;el.style.display=el.tagName==="DIV"?"block":"inline"});
+window.seek=t=>{
+  t=Math.min(t,DURATION-1/60);
+  for(const {el,s,e} of scenes){
+    const on=t>=s&&t<e; el.style.visibility=on?"visible":"hidden"; if(!on)continue;
+    const last=e===DURATION; el.style.opacity=last?1:1-clamp((t-(e-.3))/.3);
+    for(const n of $$("[data-a],[data-z]",el)){
+      const a=+(n.dataset.a||0), p=ease((t-s-a)/.55);
+      if(n.dataset.type){n.textContent=n._t.slice(0,Math.max(0,Math.floor((t-s-a)*n.dataset.type)));continue}
+      n.style.opacity=p*(n.dataset.z?1-clamp((t-s-n.dataset.z)/.2):1);
+      if(getComputedStyle(n).display==="inline")continue;
+      const k=(1-p)*(n.dataset.fx?260:36);
+      n.style.transform=n.dataset.fx==="left"?`translateX(${-k}px)`:n.dataset.fx==="right"?`translateX(${k}px)`:`translateY(${k}px)`;
+    }
+  }
+  const blink=(t%3.4)<.13?.1:1; $$(".eyes").forEach(g=>g.setAttribute("transform",`translate(0 ${-22*(1-blink)}) scale(1 ${blink})`));
+  document.getElementById("oxwork").setAttribute("transform",`translate(0 ${Math.abs(Math.sin(t*6))*14}) scale(2.4)`);
+  const T=t-61; for(const c of chips){
+    const a=ease((T-.2-c.i*.22)/.5), m=ease((T-4.7-c.i*.08)/.9), l=(x,y)=>x+(y-x)*m;
+    c.d.style.transform=`translate(${l(c.x,c.X)}px,${l(c.y,c.Y)+(1-a)*40}px) rotate(${l(c.r,0)}deg)`;
+    let o=a; const span=c.d.firstChild;
+    if(c.i===2){span.textContent=m>.5?"~/.owlox/rules/":c.t;c.d.style.color=m>.5?"var(--green)":""}
+    if(c.i===5)o*=1-clamp((T-6.6)/.5);
+    c.d.style.opacity=o;
+  }
+  document.getElementById("note").textContent=t>=19.5&&t<61?"根据一次真实运行整理，等待时间已剪掉":t>=61&&t<71.5?"示例环境":"";
+  document.getElementById("bar").style.width=t/DURATION*100+"%";
+};
+if(!location.hash.includes("render")){
+  const st=document.getElementById("stage"),fit=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`translate(${(innerWidth-1920*k)/2}px,${(innerHeight-1080*k)/2}px) scale(${k})`};
+  addEventListener("resize",fit);fit();const t0=performance.now();(function f(n){seek(((n-t0)/1000)%(DURATION+1));requestAnimationFrame(f)})(t0);
+}
+</script></body></html>

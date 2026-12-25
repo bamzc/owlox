@@ -12,6 +12,9 @@
 
 猫头鹰看路，牛马干活。Claude 是猫头鹰，负责定方向和把关；Codex 是牛马，埋头写代码。owlox 是一个小巧的 Claude Code 插件，让它们搭档干活。没有服务器，也没有后台程序。
 
+<p align="center"><a href="assets/demo.zh-CN.mp4"><img src="assets/demo.zh-CN.gif" alt="演示：先定方案，Codex 写代码，越界检查，独立审查发现漏测并返工" width="100%"></a></p>
+<p align="center"><sub>根据一次真实运行整理，等待时间已剪掉。点击画面看完整的 78 秒视频</sub></p>
+
 ## 快速开始
 
 需要 Claude Code、git、Node.js 18.18 以上，以及 ChatGPT 账号或 OpenAI API key。
@@ -70,7 +73,7 @@ git clone https://github.com/bamzc/owlox.git ~/owlox && bash ~/owlox/install.sh
 - **清掉失效的链接**
 - **加一句提醒（可选）**：写进全局 `CLAUDE.md`，遇到较大的任务时，Claude 会问你要不要用 `/owlox:team`，不会自己启动。只想开关这句提醒，用 `/owlox:tidy on` 和 `off`
 
-规则互相矛盾时由你决定。插件、从别人仓库克隆的 skill、密钥和模型设置都不动；如果文件已经由别的方式管理（比如链接到 dotfiles），它会停下来告诉你。
+规则互相矛盾时由你决定。插件、从别人仓库克隆的 skill、密钥和模型设置都不动；如果规则已经由别的方式管理（比如链接到 dotfiles），你同意后它才接管。
 
 整理之后，规则在 `~/.owlox/rules/` 里改，改完运行 `/owlox:tidy sync`，Codex 那边才会更新。
 
