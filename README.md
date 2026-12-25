@@ -46,7 +46,9 @@ Restart Claude Code, open your project and type:
 |---|---|
 | `/owlox:team` | Starts delegation mode for this conversation; then describe tasks as usual |
 | `/owlox:team <task>` | Starts it and begins the task |
-| `/owlox:tidy` | Read-only check of your global Claude Code and Codex rules and skills: duplicates, contradictions, broken links |
+| `/owlox:tidy` | Checks your global Claude Code and Codex rules and skills for duplicates, contradictions and broken links. Changes nothing |
+| `/owlox:tidy fix` | Tidies them: you choose, see a preview, then it backs up and applies |
+| `/owlox:tidy undo` | Puts back what the last tidy changed |
 
 Nothing starts on its own. Say "leave delegation mode" to stop. See a [walkthrough](docs/example.md).
 
@@ -59,12 +61,27 @@ Two things in your project make the biggest difference:
 
 owlox works without them, but it has to guess more. See both in the [sample project](examples/shop/AGENTS.md).
 
+## Tidy your global setup
+
+If your rules and skills have piled up over time, `/owlox:tidy fix` can:
+
+- **Merge rules** that Claude Code and Codex both follow into one place, `~/.owlox/rules/`
+- **Keep one copy** of a duplicated skill and link the others to it
+- **Remove broken links**
+- **Add a reminder** (optional) to your global `CLAUDE.md`, so Claude asks whether to use `/owlox:team` for bigger tasks. It never starts by itself. `/owlox:tidy on` and `off` change only this
+
+You decide every contradiction. It leaves alone plugins, skills cloned from other repositories, keys and model settings, and stops if a file is already linked from another setup such as dotfiles.
+
+Afterwards, edit your rules in `~/.owlox/rules/` and run `/owlox:tidy sync` so that Codex gets them too.
+
 ## Make it yours
 
 ```
 ~/.owlox/                  yours, across projects (create what you need)
 ├── team.md                settings, in plain language
-└── packs/<name>/PACK.md   experience from your team or field
+├── packs/<name>/PACK.md   experience from your team or field
+├── rules/, skills/        shared by Claude Code and Codex, made by /owlox:tidy fix
+└── backups/               what /owlox:tidy undo restores
 
 <project>/.owlox/<task>/   created per task, ignored by git
 ├── brief.md               what Codex was asked to do
@@ -90,7 +107,7 @@ owlox works without them, but it has to guess more. See both in the [sample proj
 
 ## Install details
 
-The script installs the Codex CLI, OpenAI's [Codex plugin](https://github.com/openai/codex-plugin-cc) and owlox. It skips what you already have and starts the Codex login if needed. It does not touch your rules, skills or model settings. Keep the `~/owlox` folder: Claude Code reads the plugin from it.
+The script installs the Codex CLI, OpenAI's [Codex plugin](https://github.com/openai/codex-plugin-cc) and owlox. It skips what you already have and starts the Codex login if needed. The installer does not touch your rules, skills or model settings. Keep the `~/owlox` folder: Claude Code reads the plugin from it.
 
 <details>
 <summary>Install by hand</summary>
@@ -114,7 +131,7 @@ Then this one:
 
 </details>
 
-To remove it: `/plugin uninstall owlox@owlox`. Snapshots in `~/.cache/owlox` can be deleted. Your own files in `~/.owlox` are left alone.
+To remove it: if you used `/owlox:tidy fix` or `on`, first run `/owlox:tidy undo` (once per tidy), or `/owlox:tidy off` to keep the tidied setup without the reminder. Then `/plugin uninstall owlox@owlox`. Snapshots in `~/.cache/owlox` can be deleted. `~/.owlox` is left alone; if you kept the tidied setup, do not delete it, because your rules and skills live there.
 
 ## Before you use it
 
@@ -132,7 +149,7 @@ Used it on a real task? A [field report](https://github.com/bamzc/owlox/issues/n
 bash tests/scope-check.test.sh
 bash tests/run-pi.test.sh
 bash tests/run-codex.test.sh
-node --test tests/audit.test.mjs
+node --test tests/audit.test.mjs tests/tidy.test.mjs
 claude --plugin-dir .
 ```
 

@@ -47,6 +47,8 @@ git clone https://github.com/bamzc/owlox.git ~/owlox && bash ~/owlox/install.sh
 | `/owlox:team` | 在当前对话开启派活模式，之后照常说需求 |
 | `/owlox:team <需求>` | 开启并直接开始这个任务 |
 | `/owlox:tidy` | 给 Claude Code 和 Codex 的全局规则、skill 做体检，查重复、矛盾和失效的链接，只看不改 |
+| `/owlox:tidy fix` | 动手整理：你来选，先看预览，备份后再改 |
+| `/owlox:tidy undo` | 把上一次整理改动的内容恢复原样 |
 
 你不输入命令，它不会自己启动。说「退出派活模式」就停止。完整过程见[示例](docs/example.md)（英文）。
 
@@ -59,12 +61,27 @@ git clone https://github.com/bamzc/owlox.git ~/owlox && bash ~/owlox/install.sh
 
 没有也能用，只是 Claude 要多猜一些。两样都可以看[示例项目](examples/shop/AGENTS.md)。
 
+## 整理全局环境
+
+规则和 skill 越攒越乱？`/owlox:tidy fix` 可以：
+
+- **合并规则**：Claude Code 和 Codex 都要遵守的规则只留一份，放在 `~/.owlox/rules/`
+- **去掉重复的 skill**：只留一份，其他位置改成链接
+- **清掉失效的链接**
+- **加一句提醒（可选）**：写进全局 `CLAUDE.md`，遇到较大的任务时，Claude 会问你要不要用 `/owlox:team`，不会自己启动。只想开关这句提醒，用 `/owlox:tidy on` 和 `off`
+
+规则互相矛盾时由你决定。插件、从别人仓库克隆的 skill、密钥和模型设置都不动；如果文件已经由别的方式管理（比如链接到 dotfiles），它会停下来告诉你。
+
+整理之后，规则在 `~/.owlox/rules/` 里改，改完运行 `/owlox:tidy sync`，Codex 那边才会更新。
+
 ## 变成你自己的
 
 ```
 ~/.owlox/                  你个人的，跨项目（按需自己建）
 ├── team.md                派活设置，用自然语言写
-└── packs/<名称>/PACK.md    你团队或领域的经验
+├── packs/<名称>/PACK.md    你团队或领域的经验
+├── rules/、skills/         Claude Code 和 Codex 共用，由 /owlox:tidy fix 生成
+└── backups/               /owlox:tidy undo 用的备份
 
 <项目>/.owlox/<任务>/       每个任务自动建，git 会忽略
 ├── brief.md               交给 Codex 的任务说明
@@ -90,7 +107,7 @@ git clone https://github.com/bamzc/owlox.git ~/owlox && bash ~/owlox/install.sh
 
 ## 安装说明
 
-脚本会装好 Codex 命令行工具、OpenAI 官方的 [Codex 插件](https://github.com/openai/codex-plugin-cc)和 owlox。已有的会跳过，需要时会打开 Codex 登录。它不改你的规则、skill 和模型设置。装完别删 `~/owlox`，Claude Code 要从这里读取插件。
+脚本会装好 Codex 命令行工具、OpenAI 官方的 [Codex 插件](https://github.com/openai/codex-plugin-cc)和 owlox。已有的会跳过，需要时会打开 Codex 登录。安装脚本不改你的规则、skill 和模型设置。装完别删 `~/owlox`，Claude Code 要从这里读取插件。
 
 <details>
 <summary>手动安装</summary>
@@ -114,7 +131,7 @@ git clone https://github.com/bamzc/owlox.git ~/owlox && bash ~/owlox/install.sh
 
 </details>
 
-卸载：`/plugin uninstall owlox@owlox`。`~/.cache/owlox` 里的快照可以直接删掉，`~/.owlox` 里你自己的文件不会动。
+卸载：用过 `/owlox:tidy fix` 或 `on` 的话，先运行 `/owlox:tidy undo` 恢复原样（整理过几次就运行几次）；想保留整理结果，就只用 `/owlox:tidy off` 去掉提醒。然后运行 `/plugin uninstall owlox@owlox`。`~/.cache/owlox` 里的快照可以直接删掉，`~/.owlox` 不会动。如果保留了整理结果，别删 `~/.owlox`，你的规则和 skill 就在里面。
 
 ## 使用前须知
 
@@ -132,7 +149,7 @@ git clone https://github.com/bamzc/owlox.git ~/owlox && bash ~/owlox/install.sh
 bash tests/scope-check.test.sh
 bash tests/run-pi.test.sh
 bash tests/run-codex.test.sh
-node --test tests/audit.test.mjs
+node --test tests/audit.test.mjs tests/tidy.test.mjs
 claude --plugin-dir .
 ```
 

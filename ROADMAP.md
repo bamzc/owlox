@@ -5,10 +5,10 @@ Order follows [field reports](https://github.com/bamzc/owlox/issues?q=label%3Afi
 **Now**
 - Run the full workflow on real tasks and fix what gets in the way
 - Try the installer on machines that have never had Codex
+- Try `/owlox:tidy fix` on setups that have grown messy over the years
 
 **Next**
 - A recorded demo of a real task
-- `/owlox:tidy` that can also fix things, with a backup and undo
 - More packs from real projects
 
 **Maybe**

@@ -2,17 +2,9 @@
 // Read-only check of global Claude Code and Codex rules and skills.
 // Prints paths and line numbers, never rule text. Opens only rule files and skill folders.
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
-import { createHash } from "node:crypto";
+import { claude, codex, digest, generatedMark, home, list, lstat, real, ruleKey, show, skillRoots } from "./common.mjs";
 
-const home = os.homedir();
-const claude = process.env.CLAUDE_CONFIG_DIR || path.join(home, ".claude");
-const codex = process.env.CODEX_HOME || path.join(home, ".codex");
-const show = (p) => (p.startsWith(home + path.sep) ? "~" + p.slice(home.length) : p);
-const list = (d) => { try { return fs.readdirSync(d).sort(); } catch { return []; } };
-const lstat = (p) => { try { return fs.lstatSync(p); } catch { return null; } };
-const real = (p) => { try { return fs.realpathSync(p); } catch { return null; } };
 const problems = [], notes = [];
 
 // Rule files, following Claude's @imports.
@@ -51,8 +43,8 @@ addRule(path.join(codex, "AGENTS.md"));
 addRule(path.join(codex, "AGENTS.override.md"));
 
 const seen = new Map();
-for (const { shown, lines } of rules.values()) lines.forEach((line, i) => {
-  const key = line.trim().replace(/^([-*]|\d+\.)\s+/, "");
+for (const { shown, lines } of rules.values()) lines[0].startsWith(generatedMark) || lines.forEach((line, i) => {
+  const key = ruleKey(line);
   if (key.length < 12 || /^[#|`@<]/.test(key)) return;
   if (!seen.has(key)) seen.set(key, []);
   seen.get(key).push(`${shown}:${i + 1}`);
@@ -60,22 +52,9 @@ for (const { shown, lines } of rules.values()) lines.forEach((line, i) => {
 for (const at of seen.values()) if (at.length > 1) notes.push(`same rule repeated: ${at.join(", ")}`);
 
 // Skills. Dot folders (such as Codex's own .system) are skipped.
-function digest(dir) {
-  const h = createHash("sha256");
-  (function walk(d, rel) {
-    for (const n of list(d)) {
-      if (n === ".DS_Store" || n === ".git" || n === "node_modules") continue;
-      const p = path.join(d, n), r = `${rel}/${n}`, s = lstat(p);
-      if (s?.isDirectory()) walk(p, r);
-      else if (s?.isSymbolicLink()) h.update(`${r}\0link\0${fs.readlinkSync(p)}\0`);
-      else if (s?.isFile()) h.update(`${r}\0${s.size}\0`).update(fs.readFileSync(p));
-    }
-  })(dir, "");
-  return h.digest("hex");
-}
 const skills = new Map(); // name -> [{ shown, target }]
 const counts = [];
-for (const dir of [path.join(claude, "skills"), path.join(codex, "skills"), path.join(home, ".agents", "skills")]) {
+for (const dir of skillRoots) {
   let n = 0;
   for (const name of list(dir)) {
     if (name.startsWith(".")) continue;
