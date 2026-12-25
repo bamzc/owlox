@@ -32,7 +32,18 @@ flowchart LR
 
 ## 安装
 
-需要 Claude Code、git、Node.js 18.18 以上，以及已登录的 Codex。先在 Claude Code 里装 OpenAI 官方的 [Codex 插件](https://github.com/openai/codex-plugin-cc)：
+需要 Claude Code、git、Node.js 18.18 以上，以及 ChatGPT 账号或 OpenAI API key。然后在终端运行：
+
+```bash
+git clone https://github.com/bamzc/owlox.git ~/owlox && bash ~/owlox/install.sh
+```
+
+脚本会装好 Codex 命令行工具、OpenAI 官方的 [Codex 插件](https://github.com/openai/codex-plugin-cc)和 owlox，已有的会跳过，需要时会打开 Codex 登录。它不改你的规则、skill 和模型设置。装完别删这个目录，Claude Code 要从这里读取插件。
+
+<details>
+<summary>手动安装</summary>
+
+先用 `npm install -g @openai/codex` 装 Codex 命令行工具，再在 Claude Code 里运行：
 
 ```
 /plugin marketplace add openai/codex-plugin-cc
@@ -48,6 +59,8 @@ flowchart LR
 /plugin install owlox@owlox
 /reload-plugins
 ```
+
+</details>
 
 卸载：`/plugin uninstall owlox@owlox`。快照存在 `~/.cache/owlox`，可以直接删掉。`~/.owlox` 里你自己的文件不会动。
 

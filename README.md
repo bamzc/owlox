@@ -32,7 +32,18 @@ flowchart LR
 
 ## Install
 
-You need Claude Code, git, Node.js 18.18+ and a Codex login. In Claude Code, install OpenAI's [Codex plugin](https://github.com/openai/codex-plugin-cc) first:
+You need Claude Code, git, Node.js 18.18+ and a ChatGPT account or OpenAI API key. Then, in a terminal:
+
+```bash
+git clone https://github.com/bamzc/owlox.git ~/owlox && bash ~/owlox/install.sh
+```
+
+The script installs the Codex CLI, OpenAI's [Codex plugin](https://github.com/openai/codex-plugin-cc) and owlox, skips what you already have, and starts the Codex login if needed. It does not touch your rules, skills or model settings. Keep the folder: Claude Code reads the plugin from it.
+
+<details>
+<summary>Install by hand</summary>
+
+Install the Codex CLI with `npm install -g @openai/codex`, then in Claude Code:
 
 ```
 /plugin marketplace add openai/codex-plugin-cc
@@ -48,6 +59,8 @@ Then this one:
 /plugin install owlox@owlox
 /reload-plugins
 ```
+
+</details>
 
 To remove it: `/plugin uninstall owlox@owlox`. Snapshots are kept in `~/.cache/owlox` and can be deleted. Your own files in `~/.owlox` are left alone.
 
