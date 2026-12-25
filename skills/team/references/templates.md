@@ -11,7 +11,7 @@ Small tasks need only the goal, the paths and how to verify. Translate headings 
 What to do and why.
 
 ## Background
-Facts, decisions and relevant files. Codex cannot see the conversation.
+Facts, decisions and relevant files. Include the knowledge entries that apply, with their paths. Codex cannot see the conversation.
 
 ## Paths you may change
 - src/foo/

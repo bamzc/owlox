@@ -44,6 +44,34 @@ A small table in the project's `AGENTS.md`. Any agent can read it and know how t
 
 A row you cannot fill in shows you what to build next.
 
+## The knowledge base
+
+What the code cannot tell an agent: business rules, traps, and why something was decided. It is plain Markdown in the project's own repository, so the team shares and reviews it like code.
+
+```
+docs/knowledge/
+├── README.md      index: one line per file, saying when to read it
+├── orders.md      one file per business area
+└── payments.md
+```
+
+An entry is short and says where it came from:
+
+```markdown
+## Refunded orders still count towards the export limit
+- Why: finance reconciles against the original order count
+- Source: confirmed by the product owner, 2026-12
+- Affects: `src/orders/export.ts`
+```
+
+How `/owlox:team` uses it:
+
+1. **Before planning,** Claude reads the index, then only the entries that matter for the task.
+2. **In the brief,** the relevant entries are passed on, so Codex knows them too.
+3. **After the task passes,** Claude proposes new entries. They are written only if you agree.
+
+Leave out what the code already shows, task progress (that is in `.owlox/<task>/`), secrets and customer data. Fix or delete an entry as soon as it is wrong: agents will believe it.
+
 ## How much to hand over
 
 | Level | The project has | Reasonable to delegate |

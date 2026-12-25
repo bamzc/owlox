@@ -72,7 +72,7 @@ Nothing starts on its own. Say "leave delegation mode" to stop. See a [walkthrou
 
 **[Packs](docs/packs.md).** Add your team's conventions, risky areas and lessons without touching owlox. Keep company packs in a private repository. There is a [template](packs/template/PACK.md) and a [web frontend sample](packs/web-frontend/PACK.md).
 
-**[Playbook](docs/playbook.md).** The architecture behind owlox: how to prepare a project for agents, and how much to hand over.
+**[Playbook](docs/playbook.md).** The architecture behind owlox: how to prepare a project for agents, keep a knowledge base that grows with each task, and decide how much to hand over.
 
 **Helper (optional).** [Pi](https://github.com/earendil-works/pi) can take odd jobs such as sorting logs or proofreading, on whichever model you choose. It gets no tools and sees only the files it is given; those go to the provider you picked. Add it with `bash ~/owlox/install.sh --with-pi`, then say "let Pi sort these failures".
 

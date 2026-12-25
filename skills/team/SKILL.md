@@ -48,7 +48,7 @@ When unsure, pick the larger size. Anything high-risk (money, permissions, data 
 
 ## Flow
 
-1. **Investigate.** Read the project's `AGENTS.md` / `CLAUDE.md`, README and build files. If `AGENTS.md` has an "Agent interface" (Agent 工作接口) table, start from it. Find the gate (the command that must pass), risky areas and files that must not change. Tell the user what is missing. Ask about anything unclear.
+1. **Investigate.** Read the project's `AGENTS.md` / `CLAUDE.md`, README and build files. If `AGENTS.md` has an "Agent interface" (Agent 工作接口) table, start from it. If the project has a knowledge base (the table's Knowledge row, or a folder such as `docs/knowledge/`), read its index and only the entries related to this task; if an entry disagrees with the code, ask the user which is right. Find the gate (the command that must pass), risky areas and files that must not change. Tell the user what is missing. Ask about anything unclear.
 2. **Get the plan approved** (medium and up). Show what will and will not be done, how it is split, how it will be verified, and whether it gets an independent review. Wait for approval.
 3. **Write the brief** to `.owlox/<task>/brief.md` with template A in `references/templates.md`. Codex cannot see this conversation, so the brief must stand alone. Express acceptance criteria as tests, and list the paths Codex may change.
 4. **Dispatch.** Run `scripts/scope-check.sh start` first (`references/checks.md`). Then use the Agent tool with `subagent_type: "codex:codex-rescue"` and a prompt that starts with `--write --fresh`, plus `--model` / `--effort` if the user set them, followed by the brief. Tell the user what was dispatched. An empty result means the call failed; it is not a delivery. For stuck jobs and other Codex problems, see `references/codex-notes.md`.
@@ -59,6 +59,7 @@ When unsure, pick the larger size. Anything high-risk (money, permissions, data 
    4. Read high-risk code line by line.
    5. Independent review, when required (`references/checks.md`).
 6. **Send back or report.** If it fails, return it to the step that went wrong (`references/checks.md`). After two failed rounds, stop and ask the user. If it passes, report with template C and append it to `report.md`.
-7. **Never commit, push or merge for the user** unless they ask.
+7. **Keep what was learned.** If the task turned up something the code does not show and that will matter again (a business rule, a trap, the reason for a decision), propose a knowledge entry: where it goes, the text, and the source. Write it only after the user agrees, and only when the task has passed. Mark anything unconfirmed as unconfirmed, and never include secrets or customer data. If a test or script could catch it, suggest that instead. If there is nothing worth keeping, skip this step. If the project has no knowledge base, offer to start `docs/knowledge/`; do not create it unasked.
+8. **Never commit, push or merge for the user** unless they ask.
 
 Claims without evidence are reported as "not verified".
