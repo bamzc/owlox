@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" role="img" aria-label="owlox: the owl watches, the ox works">
+<rect width="960" height="300" rx="24" fill="#16213a"/>
+<circle cx="850" cy="62" r="26" fill="#f6d58a"/><circle cx="861" cy="54" r="23" fill="#16213a"/>
+<g fill="#fff" opacity=".55"><circle cx="70" cy="50" r="2"/><circle cx="330" cy="40" r="2"/><circle cx="480" cy="62" r="1.6"/><circle cx="640" cy="36" r="2"/><circle cx="905" cy="130" r="2"/><circle cx="748" cy="80" r="1.6"/></g>
+<path d="M0 252h960v24a24 24 0 0 1-24 24H24a24 24 0 0 1-24-24z" fill="#23345a"/>
+<g transform="translate(150 150)">
+<path d="M-54-74-34-54h68l20-20v84a54 62 0 0 1-108 0z" fill="#b98a5a"/>
+<path d="M-54 0q-16 34 10 58l12-14zM54 0q16 34-10 58l-12-14z" fill="#8f6640"/>
+<ellipse cy="34" rx="32" ry="36" fill="#ecd3ac"/>
+<circle cx="-23" cy="-22" r="25" fill="#fff"/><circle cx="23" cy="-22" r="25" fill="#fff"/>
+<circle cx="-19" cy="-22" r="12" fill="#16213a"/><circle cx="27" cy="-22" r="12" fill="#16213a"/>
+<circle cx="-15" cy="-26" r="4" fill="#fff"/><circle cx="31" cy="-26" r="4" fill="#fff"/>
+<path d="M-8-6h16L0 10z" fill="#f2a33a"/>
+<path d="M-70 78H70" stroke="#6b4a2c" stroke-width="12" stroke-linecap="round"/>
+<path d="M-24 68v12M-12 68v12M12 68v12M24 68v12" stroke="#f2a33a" stroke-width="6" stroke-linecap="round"/>
+</g>
+<text x="480" y="150" text-anchor="middle" font-family="ui-rounded,'SF Pro Rounded','Segoe UI',Helvetica,Arial,sans-serif" font-size="92" font-weight="800" fill="#fff">owl<tspan fill="#f2a33a">ox</tspan></text>
+<text x="480" y="196" text-anchor="middle" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="23" fill="#c5d0e8">The owl watches. The ox works.</text>
+<g transform="translate(800 172)">
+<path d="M-44-42q-46-4-42-46 14 24 50 22zM44-42q46-4 42-46-14 24-50 22z" fill="#ecd3ac"/>
+<path d="M-48-28q-34-6-40 16 22 14 44 2zM48-28q34-6 40 16-22 14-44 2z" fill="#7a5238"/>
+<path d="M-50-40q50-30 100 0l-8 72h-84z" fill="#96684a"/>
+<path d="M-18-56q18 12 36 0l-6 30h-24z" fill="#5c3c28"/>
+<circle cx="-24" cy="-10" r="7" fill="#16213a"/><circle cx="24" cy="-10" r="7" fill="#16213a"/>
+<rect x="-46" y="18" width="92" height="54" rx="27" fill="#ecc3a4"/>
+<ellipse cx="-18" cy="42" rx="6" ry="8" fill="#7a5238"/><ellipse cx="18" cy="42" rx="6" ry="8" fill="#7a5238"/>
+<path d="M-12 58a12 11 0 0 0 24 0" fill="none" stroke="#f2a33a" stroke-width="5"/>
+</g>
+</svg>

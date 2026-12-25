@@ -1,12 +1,32 @@
-# owlox
+<p align="center"><img src="assets/banner.svg" alt="owlox：猫头鹰看路，牛马干活" width="100%"></p>
 
-[English](README.md)
+<p align="center"><b>Claude 出方案和验收，Codex 写代码，你来拍板。</b></p>
 
-猫头鹰看路，牛马干活。Claude 是猫头鹰，Codex 是牛马。
+<p align="center">
+  <img src="https://img.shields.io/badge/license-MIT-f2a33a" alt="MIT license">
+  <img src="https://img.shields.io/badge/Claude_Code-plugin-23345a" alt="Claude Code plugin">
+  <img src="https://img.shields.io/badge/macOS_%7C_Linux-lightgrey" alt="macOS and Linux">
+</p>
 
-一个 Claude Code 插件：**Claude 出方案和验收，Codex 写代码，你来拍板。**
+<p align="center"><a href="README.md">English</a> · <b>中文</b></p>
 
-只有几个 Markdown 文件和两个小脚本，没有服务器，也没有后台程序。
+猫头鹰看路，牛马干活。Claude 是猫头鹰，负责定方向和把关；Codex 是牛马，埋头写代码。owlox 是一个小巧的 Claude Code 插件，让它们搭档干活。没有服务器，也没有后台程序。
+
+## 快速开始
+
+需要 Claude Code、git、Node.js 18.18 以上，以及 ChatGPT 账号或 OpenAI API key。
+
+```bash
+git clone https://github.com/bamzc/owlox.git ~/owlox && bash ~/owlox/install.sh
+```
+
+重启 Claude Code，打开你的项目，输入：
+
+```
+/owlox:team 给订单页加 CSV 导出
+```
+
+## 怎么运作
 
 ```mermaid
 flowchart LR
@@ -22,23 +42,51 @@ flowchart LR
   Verify -- 汇报 --> You
 ```
 
-## 它多做了什么
+| | |
+|---|---|
+| 🦉 **先定方案** | 中等以上的任务，你确认方案后才开始写代码 |
+| 🚧 **越界检查** | 用脚本对比 Codex 实际改的文件和允许改的文件 |
+| 🔍 **独立审查** | 高风险或大任务，由没参与写代码的 agent 再查一遍 |
+| ✋ **知道停** | 返工两次还不合格，Claude 就停下来问你 |
+| 🔒 **Git 归你管** | 你不要求，它就不提交、不推送、不合并 |
 
-- **先定方案**：中等以上的任务，你确认方案后才开始写代码。
-- **越界检查**：用脚本对比 Codex 实际改的文件和允许改的文件。你原有的未提交改动不算在内，Codex 自己提交了也查得到。
-- **独立审查**：高风险或大任务，由没参与写代码的 agent 再查一遍。
-- **知道停**：返工两次还不合格，Claude 就停下来问你。
-- **Git 由你控制**：你不要求，它就不提交、不推送、不合并。
+## 命令
 
-## 安装
+| 命令 | 作用 |
+|---|---|
+| `/owlox:team` | 在当前对话开启派活模式，之后照常说需求 |
+| `/owlox:team <需求>` | 开启并直接开始这个任务 |
+| `/owlox:tidy` | 给 Claude Code 和 Codex 的全局规则、skill 做体检，查重复、矛盾和失效的链接，只看不改 |
 
-需要 Claude Code、git、Node.js 18.18 以上，以及 ChatGPT 账号或 OpenAI API key。然后在终端运行：
+你不输入命令，它不会自己启动。说「退出派活模式」就停止。完整过程见[示例](docs/example.md)（英文）。
 
-```bash
-git clone https://github.com/bamzc/owlox.git ~/owlox && bash ~/owlox/install.sh
+## 变成你自己的
+
+```
+~/.owlox/                  你个人的，跨项目（按需自己建）
+├── team.md                派活设置，用自然语言写
+└── packs/<名称>/PACK.md    你团队或领域的经验
+
+<项目>/.owlox/<任务>/       每个任务自动建，git 会忽略
+├── brief.md               交给 Codex 的任务说明
+└── report.md              交付和验收结果
 ```
 
-脚本会装好 Codex 命令行工具、OpenAI 官方的 [Codex 插件](https://github.com/openai/codex-plugin-cc)和 owlox，已有的会跳过，需要时会打开 Codex 登录。它不改你的规则、skill 和模型设置。装完别删这个目录，Claude Code 要从这里读取插件。
+**设置**：比如在 `team.md` 里写：
+
+```markdown
+- Codex 模型：<模型名>，推理强度 high
+- 最多同时 3 个任务
+- src/billing/ 下的改动都要独立审查
+```
+
+**[扩展包](docs/packs.zh-CN.md)**：把团队规范、高风险区域和踩过的坑接进来，不用改 owlox。公司的包放私有仓库。可以从[模板](packs/template/PACK.md)或[前端示例](packs/web-frontend/PACK.md)开始。
+
+**[实战手册](docs/playbook.zh-CN.md)**：owlox 背后的架构，讲怎么让项目适合 agent 干活，以及该放手到什么程度。
+
+## 安装说明
+
+脚本会装好 Codex 命令行工具、OpenAI 官方的 [Codex 插件](https://github.com/openai/codex-plugin-cc)和 owlox。已有的会跳过，需要时会打开 Codex 登录。它不改你的规则、skill 和模型设置。装完别删 `~/owlox`，Claude Code 要从这里读取插件。
 
 <details>
 <summary>手动安装</summary>
@@ -62,43 +110,15 @@ git clone https://github.com/bamzc/owlox.git ~/owlox && bash ~/owlox/install.sh
 
 </details>
 
-卸载：`/plugin uninstall owlox@owlox`。快照存在 `~/.cache/owlox`，可以直接删掉。`~/.owlox` 里你自己的文件不会动。
-
-## 使用
-
-```
-/owlox:team 给订单页加 CSV 导出
-```
-
-只有你输入命令才会启动，说「退出派活模式」就停止。它会用你的语言回复。完整过程见[示例](docs/example.md)（英文）。
-
-任务说明和报告存在项目的 `.owlox/<任务>/` 里，git 会忽略它，换个对话也能接着干。
-
-可选设置写在 `~/.owlox/team.md`，直接用自然语言：
-
-```markdown
-- Codex 模型：<模型名>，推理强度 high
-- 最多同时 3 个任务
-- src/billing/ 下的改动都要独立审查
-```
-
-项目里最好有一条能检查全部内容的命令（类型、lint、测试），并写在 `AGENTS.md` 或 `CLAUDE.md` 里。
-
-## 体检
-
-```
-/owlox:tidy
-```
-
-检查你的 Claude Code 和 Codex 全局规则与 skill，报告重复、矛盾、失效的软链接和找不到的引用。只读，不改任何东西，也不打开设置和登录文件。
+卸载：`/plugin uninstall owlox@owlox`。`~/.cache/owlox` 里的快照可以直接删掉，`~/.owlox` 里你自己的文件不会动。
 
 ## 局限
 
+- **早期版本**：脚本有测试，但完整流程的实际使用还不多。
 - 越界检查是脚本，但要由 Claude 去运行。这是一套工作流程，不是安全边界。
 - 查不到被 git 忽略的文件、仓库以外的文件，以及子模块内部的改动。
 - 会同时消耗 Claude 和 Codex 的额度。
-- 支持 macOS 和 Linux，Windows 没有测试过。
-- 早期版本：脚本有测试，但完整流程的实际使用还不多。
+- Windows 没有测试过。
 
 ## 开发
 
@@ -108,4 +128,4 @@ node --test tests/audit.test.mjs
 claude --plugin-dir .
 ```
 
-MIT 许可证。与 Anthropic、OpenAI 无隶属关系。
+[MIT 许可证](LICENSE)。与 Anthropic、OpenAI 无隶属关系。
