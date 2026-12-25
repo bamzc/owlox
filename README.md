@@ -6,7 +6,7 @@ The owl watches, the ox works. Claude is the owl, Codex is the ox.
 
 A Claude Code plugin. **Claude plans and verifies, Codex writes the code, you approve.**
 
-It is a few Markdown files and one shell script. No server, no background process.
+It is a few Markdown files and two small scripts. No server, no background process.
 
 ```mermaid
 flowchart LR
@@ -49,7 +49,7 @@ Then this one:
 /reload-plugins
 ```
 
-To remove it: `/plugin uninstall owlox@owlox`. Snapshots are kept in `~/.cache/owlox` and can be deleted.
+To remove it: `/plugin uninstall owlox@owlox`. Snapshots are kept in `~/.cache/owlox` and can be deleted. Your own files in `~/.owlox` are left alone.
 
 ## Use
 
@@ -59,7 +59,9 @@ To remove it: `/plugin uninstall owlox@owlox`. Snapshots are kept in `~/.cache/o
 
 It only starts when you type the command. Say "leave delegation mode" to stop. See a [walkthrough](docs/example.md).
 
-Optional settings go in `~/.claude/team.local.md`, in plain language:
+Briefs and reports are saved in `.owlox/<task>/` in your project, ignored by git, so you can pick up a task in a new conversation.
+
+Optional settings go in `~/.owlox/team.md`, in plain language:
 
 ```markdown
 - Codex model: <model>, effort: high
@@ -69,18 +71,27 @@ Optional settings go in `~/.claude/team.local.md`, in plain language:
 
 It works best in a project with one command that checks everything (types, lint, tests), named in `AGENTS.md` or `CLAUDE.md`.
 
+## Check your setup
+
+```
+/owlox:tidy
+```
+
+Looks at your global Claude Code and Codex rules and skills, and reports duplicates, contradictions, broken links and missing imports. It is read-only: nothing is changed. It does not open settings or login files.
+
 ## Limits
 
 - The scope check is a script, but Claude has to run it. This is a workflow, not a security boundary.
 - The check cannot see git-ignored files, files outside the repository, or changes inside submodules.
 - It uses both your Claude and Codex quota.
 - macOS and Linux. Windows is untested.
-- Early version: the script has tests; the full workflow has little real-world use so far.
+- Early version: the scripts have tests; the full workflow has little real-world use so far.
 
 ## Development
 
 ```bash
 bash tests/scope-check.test.sh
+node --test tests/audit.test.mjs
 claude --plugin-dir .
 ```
 

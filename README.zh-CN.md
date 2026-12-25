@@ -6,7 +6,7 @@
 
 一个 Claude Code 插件：**Claude 出方案和验收，Codex 写代码，你来拍板。**
 
-只有几个 Markdown 文件和一个脚本，没有服务器，也没有后台程序。
+只有几个 Markdown 文件和两个小脚本，没有服务器，也没有后台程序。
 
 ```mermaid
 flowchart LR
@@ -49,7 +49,7 @@ flowchart LR
 /reload-plugins
 ```
 
-卸载：`/plugin uninstall owlox@owlox`。快照存在 `~/.cache/owlox`，可以直接删掉。
+卸载：`/plugin uninstall owlox@owlox`。快照存在 `~/.cache/owlox`，可以直接删掉。`~/.owlox` 里你自己的文件不会动。
 
 ## 使用
 
@@ -59,7 +59,9 @@ flowchart LR
 
 只有你输入命令才会启动，说「退出派活模式」就停止。它会用你的语言回复。完整过程见[示例](docs/example.md)（英文）。
 
-可选设置写在 `~/.claude/team.local.md`，直接用自然语言：
+任务说明和报告存在项目的 `.owlox/<任务>/` 里，git 会忽略它，换个对话也能接着干。
+
+可选设置写在 `~/.owlox/team.md`，直接用自然语言：
 
 ```markdown
 - Codex 模型：<模型名>，推理强度 high
@@ -68,6 +70,14 @@ flowchart LR
 ```
 
 项目里最好有一条能检查全部内容的命令（类型、lint、测试），并写在 `AGENTS.md` 或 `CLAUDE.md` 里。
+
+## 体检
+
+```
+/owlox:tidy
+```
+
+检查你的 Claude Code 和 Codex 全局规则与 skill，报告重复、矛盾、失效的软链接和找不到的引用。只读，不改任何东西，也不打开设置和登录文件。
 
 ## 局限
 
@@ -81,6 +91,7 @@ flowchart LR
 
 ```bash
 bash tests/scope-check.test.sh
+node --test tests/audit.test.mjs
 claude --plugin-dir .
 ```
 

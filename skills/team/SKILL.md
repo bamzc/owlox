@@ -14,7 +14,11 @@ $ARGUMENTS
 Files used below:
 
 - Skill directory: `${CLAUDE_SKILL_DIR}`. `references/` and `scripts/` are relative to it.
-- User settings (optional): `team.local.md` in the active Claude config directory (`$CLAUDE_CONFIG_DIR`, or `~/.claude` when unset). It may set the Codex model and effort, a concurrency limit, and personal rules. If it is missing, use Codex's own defaults.
+- User settings (optional): `~/.owlox/team.md`. It may set the Codex model and effort, a concurrency limit, and personal rules. If it is missing, use Codex's own defaults.
+
+- Task files: `.owlox/<task>/` at the root of the main project directory, also when the work happens in a worktree. `brief.md` holds the brief, `report.md` the delivery reports and the final report, appended round by round. Before the first one, create `.owlox/.gitignore` containing `*`, so git ignores the folder without changing the project's own files. If the project root is the home directory, do not write task files there; keep them in the conversation. Never put secrets in them.
+
+To continue earlier work, read its `.owlox/<task>/` files first, then check them against the actual code.
 
 ## Before the first dispatch
 
@@ -45,15 +49,15 @@ When unsure, pick the larger size. Anything high-risk (money, permissions, data 
 
 1. **Investigate.** Read the project's `AGENTS.md` / `CLAUDE.md`, README and build files. Find the gate (the command that must pass), risky areas and files that must not change. Tell the user what is missing. Ask about anything unclear.
 2. **Get the plan approved** (medium and up). Show what will and will not be done, how it is split, how it will be verified, and whether it gets an independent review. Wait for approval.
-3. **Write the brief** with template A in `references/templates.md`. Codex cannot see this conversation, so the brief must stand alone. Express acceptance criteria as tests, and list the paths Codex may change.
+3. **Write the brief** to `.owlox/<task>/brief.md` with template A in `references/templates.md`. Codex cannot see this conversation, so the brief must stand alone. Express acceptance criteria as tests, and list the paths Codex may change.
 4. **Dispatch.** Run `scripts/scope-check.sh start` first (`references/checks.md`). Then use the Agent tool with `subagent_type: "codex:codex-rescue"` and a prompt that starts with `--write --fresh`, plus `--model` / `--effort` if the user set them, followed by the brief. Tell the user what was dispatched. An empty result means the call failed; it is not a delivery.
-5. **Verify**, in this order:
+5. **Verify.** Save Codex's report to `.owlox/<task>/report.md`, then, in this order:
    1. `scripts/scope-check.sh check`. Resolve anything out of scope before going on.
    2. Does the evidence cover every acceptance criterion? Read the tests, not only the report.
    3. Rerun the gate yourself. Codex's sandbox usually has no network, so run anything that needs it.
    4. Read high-risk code line by line.
    5. Independent review, when required (`references/checks.md`).
-6. **Send back or report.** If it fails, return it to the step that went wrong (`references/checks.md`). After two failed rounds, stop and ask the user. If it passes, report with template C.
+6. **Send back or report.** If it fails, return it to the step that went wrong (`references/checks.md`). After two failed rounds, stop and ask the user. If it passes, report with template C and append it to `report.md`.
 7. **Never commit, push or merge for the user** unless they ask.
 
 Claims without evidence are reported as "not verified".
