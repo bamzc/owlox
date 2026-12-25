@@ -23,6 +23,7 @@ b{color:var(--gold);font-weight:inherit}
 #note{left:120px;bottom:40px;font-size:26px;color:#93a3c9}
 #bar{left:0;bottom:0;height:8px;background:var(--gold)}
 svg{overflow:visible}
+:lang(en) #plan .row{font-size:40px;white-space:nowrap}
 </style></head><body><div id="stage">
 <svg width="0" height="0" style="position:absolute"><defs>
 <g id="owl"><path d="M-54-74-34-54h68l20-20v84a54 62 0 0 1-108 0z" fill="#b98a5a"/><path d="M-54 0q-16 34 10 58l12-14zM54 0q16 34-10 58l-12-14z" fill="#8f6640"/><ellipse cy="34" rx="32" ry="36" fill="#ecd3ac"/><circle cx="-23" cy="-22" r="25" fill="#fff"/><circle cx="23" cy="-22" r="25" fill="#fff"/><g class="eyes"><circle cx="-19" cy="-22" r="12" fill="#16213a"/><circle cx="27" cy="-22" r="12" fill="#16213a"/><circle cx="-15" cy="-26" r="4" fill="#fff"/><circle cx="31" cy="-26" r="4" fill="#fff"/></g><path d="M-8-6h16L0 10z" fill="#f2a33a"/><path d="M-20 70v10M-10 70v10M10 70v10M20 70v10" stroke="#f2a33a" stroke-width="6" stroke-linecap="round"/></g>
@@ -128,12 +129,40 @@ bash ~/owlox/install.sh</div></div>
 <div class="abs" id="note"></div><div class="abs" id="bar"></div>
 </div>
 <script>
+// English version: open demo.html#lang=en. Longest matches first; leftover Chinese is an error.
+const EN=location.hash.includes("lang=en"), words={
+"搞定了，测试全部通过":"Done. All tests pass","你敢<b>直接用</b>吗？":"Would you <b>ship it</b>?",
+"让 AI 写代码，最怕这三件事":"Three worries when AI writes your code",
+"乱改":"Strays","让它加个导出，它顺手改了别的文件":"Asked for one export, it edited other files",
+"瞎猜":"Guesses","退款该算正数还是负数？它没问，自己定了":"Refunds: plus or minus? It never asked",
+"漏测":"Misses","测试全过，但关键情况根本没测到":"Tests pass, but skip the case that matters",
+"猫头鹰看路，牛马干活":"The owl watches. The ox works.",
+"Claude 出方案、做验收　·　Codex 写代码　·　<b>你拍板</b>":"Claude plans and verifies　·　Codex writes the code　·　<b>You decide</b>",
+"先定方案，<b>你点头才动手</b>":"Plan first. <b>Nothing starts without your OK</b>","给订单加 CSV 导出":"Add CSV export for orders",
+"Claude 的方案":"Claude's plan","退款导出为<b>负数</b>":"Refunds are <b>negative</b>","　← 知识库：财务要整列求和":"　← notes: finance adds them up",
+"以 = 开头的文字要处理":"Escape text starting with =","　← 知识库：防止变成公式":"　← notes: blocks formulas",
+"只允许改 <b>2 个文件</b>":"May change only <b>2 files</b>","要你定：金额用元还是分？":"Your call: show 12.50 or 1250?","用元，两位小数。开始吧":"12.50, two decimals. Go ahead",
+"Codex <b>埋头写代码</b>":"Codex <b>writes the code</b>",
+"脚本核对：<b>有没有乱改</b>":"A script checks <b>what really changed</b>","比对的是实际改动，不是听它自己说":"It compares the actual changes, not what the AI says it did",
+"再换一个没参与的 AI <b>挑毛病</b>":"A fresh AI <b>looks for holes</b>","测试结果":"Test run","全部通过 ✓":"All pass ✓","独立审查":"Independent review","2 处漏测":"2 gaps in tests",
+"故意删掉其中一种换行的处理，测试居然":"Remove the handling of one kind of line break, and the tests ","照样全过":"still pass",
+"退回 Codex":"Back to Codex","补上测试":"Tests added","再审一次":"Reviewed again","11 个测试通过 ✓":"11 tests pass ✓",
+"到你手里的，是<b>查过的结果</b>":"What you get <b>has been checked</b>","导出的 CSV":"The exported CSV",
+"没有乱改文件":"No stray changes","业务规则没猜错":"Rules followed","漏测已补上":"Test gaps closed","提交由你决定":"You commit",
+"全局配置<span class=\"r\">越攒越乱</span>？":"Global setup <span class=\"r\">getting messy</span>?","<b>/owlox:tidy fix</b> 帮你理顺":"<b>/owlox:tidy fix</b> sorts it out",
+"规则：共用的只留一份":"Shared rules: one copy","skill：一份，两边共用":"Skills: one copy, linked","失效链接：清掉":"Broken links: gone",
+"先看预览　<b>→</b>　自动备份　<b>→</b>　再改动　<b>→</b>　随时能撤销":"Preview　<b>→</b>　Backup　<b>→</b>　Apply　<b>→</b>　Undo any time",
+"放心让 AI 干活":"Let AI work. Stay in control.","装好后，在你的项目里输入":"Then, in your project, type",
+"同一条规则 ×2":"same rule ×2","deploy → 已失效":"deploy → broken",
+"根据一次真实运行整理，等待时间已剪掉":"Based on a real run, translated from Chinese. Waiting time cut","示例环境":"Sample setup"};
+const tr=s=>{if(!EN)return s;for(const k of Object.keys(words).sort((a,b)=>b.length-a.length))s=s.replaceAll(k,words[k]);if(/[\u4e00-\u9fff]/.test(s))throw new Error("not translated: "+s.match(/.{0,20}[\u4e00-\u9fff]+.{0,20}/)[0]);return s};
+if(EN){document.documentElement.lang="en";const st=document.getElementById("stage");st.innerHTML=tr(st.innerHTML)}
 const $$=(s,r=document)=>[...r.querySelectorAll(s)], clamp=x=>Math.max(0,Math.min(1,x)), ease=x=>1-Math.pow(1-clamp(x),4);
 const scenes=$$(".scene").map(el=>{const [s,e]=el.dataset.s.split(",").map(Number);return{el,s,e}});
 const DURATION=scenes.at(-1).e; window.DURATION=DURATION;
 // Tidy scene: chips start scattered, then fall into columns or leave.
 const chips=[["~/.claude/CLAUDE.md",150,300,-7,120,370],["~/.codex/AGENTS.md",1180,330,6,120,490],["同一条规则 ×2",690,470,4,120,610,"r"],["~/.claude/skills/review",210,640,5,710,370],["~/.codex/skills/review",1150,650,-6,710,490],["deploy → 已失效",660,790,-3,1300,370,"r"]]
- .map(([t,x,y,r,X,Y,c],i)=>{const d=document.createElement("div");d.className="chip "+(c||"");d.innerHTML=`<span></span>`;d.firstChild.textContent=t;document.getElementById("chips").append(d);return{d,x,y,r,X,Y,i,t}});
+ .map(([t,x,y,r,X,Y,c],i)=>{const d=document.createElement("div");d.className="chip "+(c||"");d.innerHTML=`<span></span>`;d.firstChild.textContent=t=tr(t);document.getElementById("chips").append(d);return{d,x,y,r,X,Y,i,t}});
 $$("[data-type]").forEach(el=>{el._t=el.textContent;el.style.display=el.tagName==="DIV"?"block":"inline"});
 window.seek=t=>{
   t=Math.min(t,DURATION-1/60);
@@ -159,7 +188,7 @@ window.seek=t=>{
     if(c.i===5)o*=1-clamp((T-6.6)/.5);
     c.d.style.opacity=o;
   }
-  document.getElementById("note").textContent=t>=19.5&&t<61?"根据一次真实运行整理，等待时间已剪掉":t>=61&&t<71.5?"示例环境":"";
+  document.getElementById("note").textContent=t>=19.5&&t<61?tr("根据一次真实运行整理，等待时间已剪掉"):t>=61&&t<71.5?tr("示例环境"):"";
   document.getElementById("bar").style.width=t/DURATION*100+"%";
 };
 if(!location.hash.includes("render")){

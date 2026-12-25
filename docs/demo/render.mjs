@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Render demo.html to a video. Needs Chrome, ffmpeg and Node 22+.
+// Add --en for the English version.
 //   node render.mjs <out.mp4>            the whole video
 //   node render.mjs <out-dir> 1.5 20 …   single frames as PNG, to check the layout
 // Set CHROME to the browser's path if it is not in the usual macOS place.
@@ -9,7 +10,7 @@ import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
-const [out, ...times] = process.argv.slice(2);
+const EN = process.argv.includes("--en"), [out, ...times] = process.argv.slice(2).filter((a) => a !== "--en");
 if (!out) { console.error("usage: render.mjs <out.mp4> | <out-dir> <seconds>..."); process.exit(2); }
 const FPS = 30, PAGES = 4;
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "owlox-demo-"));
@@ -20,7 +21,7 @@ try {
     let s = ""; chrome.on("error", no); chrome.on("exit", () => no(new Error("Chrome stopped")));
     chrome.stderr.on("data", (d) => { s += d; const m = s.match(/ws:\/\/([^/]+)\//); if (m) ok(`http://${m[1]}`); });
   });
-  const url = pathToFileURL(path.join(import.meta.dirname, "demo.html")) + "#render";
+  const url = pathToFileURL(path.join(import.meta.dirname, "demo.html")) + (EN ? "#render&lang=en" : "#render");
   async function open() {
     const target = await (await fetch(`${base}/json/new?${encodeURIComponent(url)}`, { method: "PUT" })).json();
     const ws = new WebSocket(target.webSocketDebuggerUrl), waiting = new Map(); let id = 0;
@@ -29,7 +30,7 @@ try {
     const send = (method, params = {}) => new Promise((ok, no) => { waiting.set(++id, [ok, no]); ws.send(JSON.stringify({ id, method, params })); });
     const run = async (expression) => { const r = await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description); return r.result.value; };
     await send("Emulation.setDeviceMetricsOverride", { width: 1920, height: 1080, deviceScaleFactor: 1, mobile: false });
-    while (!(await run("Boolean(window.seek) && document.readyState === 'complete'"))) await new Promise((r) => setTimeout(r, 50));
+    for (let i = 0; !(await run("Boolean(window.seek) && document.readyState === 'complete'")); i++) { if (i > 200) throw new Error("demo.html did not load; open it in a browser to see why"); await new Promise((r) => setTimeout(r, 50)); }
     await run("document.fonts.ready.then(() => 1)");
     const shot = async (t, file, format) => { await run(`seek(${t})`); fs.writeFileSync(file, Buffer.from((await send("Page.captureScreenshot", { format, ...(format === "jpeg" && { quality: 95 }) })).data, "base64")); };
     return { run, shot };
@@ -52,3 +53,4 @@ try {
   if (chrome.exitCode === null && chrome.kill()) await gone;
   fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 5 });
 }
+process.exit(0); // open connections to Chrome can keep Node waiting

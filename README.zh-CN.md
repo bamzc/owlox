@@ -12,8 +12,7 @@
 
 猫头鹰看路，牛马干活。Claude 是猫头鹰，负责定方向和把关；Codex 是牛马，埋头写代码。owlox 是一个小巧的 Claude Code 插件，让它们搭档干活。没有服务器，也没有后台程序。
 
-<p align="center"><a href="assets/demo.zh-CN.mp4"><img src="assets/demo.zh-CN.gif" alt="演示：先定方案，Codex 写代码，越界检查，独立审查发现漏测并返工" width="100%"></a></p>
-<p align="center"><sub>根据一次真实运行整理，等待时间已剪掉。点击画面看完整的 78 秒视频</sub></p>
+<p align="center"><img src="assets/demo.zh-CN.gif" alt="演示：先定方案，Codex 写代码，越界检查，独立审查发现漏测并返工" width="100%"></p>
 
 ## 快速开始
 

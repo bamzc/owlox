@@ -8,7 +8,6 @@ Order follows [field reports](https://github.com/bamzc/owlox/issues?q=label%3Afi
 - Try `/owlox:tidy fix` on setups that have grown messy over the years
 
 **Next**
-- An English version of the demo video
 - More packs from real projects
 
 **Maybe**

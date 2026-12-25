@@ -12,7 +12,7 @@
 
 The owl sees far, so it plans and keeps watch: that is Claude. The ox puts its head down and works: that is Codex. owlox is a small Claude Code plugin that makes them a team. No server, no background process.
 
-**[Watch the demo](assets/demo.zh-CN.mp4)** (78 seconds, no sound, Chinese captions), based on a real run.
+<p align="center"><img src="assets/demo.gif" alt="Demo: Claude plans, Codex writes the code, a script checks the scope, and an independent review finds gaps in the tests" width="100%"></p>
 
 ## Quick start
 
