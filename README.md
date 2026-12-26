@@ -19,7 +19,7 @@ The owl sees far, so it plans and keeps watch: that is Claude. The ox puts its h
 You need Claude Code, git, Node.js 18.18+ and a ChatGPT account or OpenAI API key.
 
 ```bash
-git clone https://github.com/bamzc/owlox.git ~/owlox && bash ~/owlox/install.sh
+npx owlox
 ```
 
 Restart Claude Code, open your project and type:
@@ -105,11 +105,13 @@ Afterwards, edit your rules in `~/.owlox/rules/` and run `/owlox:tidy sync` so t
 
 **[Playbook](docs/playbook.md).** The architecture behind owlox: how to prepare a project for agents, keep a knowledge base that grows with each task, and decide how much to hand over.
 
-**Helper (optional).** [Pi](https://github.com/earendil-works/pi) can take odd jobs such as sorting logs or proofreading, on whichever model you choose. It gets no tools and sees only the files it is given; those go to the provider you picked. Add it with `bash ~/owlox/install.sh --with-pi`, then say "let Pi sort these failures".
+**Helper (optional).** [Pi](https://github.com/earendil-works/pi) can take odd jobs such as sorting logs or proofreading, on whichever model you choose. It gets no tools and sees only the files it is given; those go to the provider you picked. Add it with `npx owlox --with-pi`, then say "let Pi sort these failures".
 
 ## Install details
 
-The script installs the Codex CLI, OpenAI's [Codex plugin](https://github.com/openai/codex-plugin-cc) and owlox. It skips what you already have and starts the Codex login if needed. The installer does not touch your rules, skills or model settings. Keep the `~/owlox` folder: Claude Code reads the plugin from it.
+The script installs the Codex CLI, OpenAI's [Codex plugin](https://github.com/openai/codex-plugin-cc) and owlox. It skips what you already have and starts the Codex login if needed. The installer does not touch your rules, skills or model settings. Update later with `npx owlox update`, then restart Claude Code.
+
+Without npm, clone this repository and run `bash install.sh` in it. Keep that folder: Claude Code then reads the plugin from it.
 
 <details>
 <summary>Install by hand</summary>
