@@ -1,0 +1,15 @@
+{
+  "name": "owlox",
+  "version": "0.1.0",
+  "description": "Claude plans and verifies, Codex writes the code, you approve. Installs the owlox plugin for Claude Code.",
+  "keywords": ["claude-code", "codex", "plugin", "agents", "workflow"],
+  "homepage": "https://github.com/bamzc/owlox#readme",
+  "bugs": "https://github.com/bamzc/owlox/issues",
+  "repository": { "type": "git", "url": "git+https://github.com/bamzc/owlox.git" },
+  "license": "MIT",
+  "author": "bamzc",
+  "type": "module",
+  "bin": { "owlox": "bin/owlox.mjs" },
+  "files": ["bin/", "install.sh"],
+  "engines": { "node": ">=18.18" }
+}

@@ -151,7 +151,7 @@ Used it on a real task? A [field report](https://github.com/bamzc/owlox/issues/n
 bash tests/scope-check.test.sh
 bash tests/run-pi.test.sh
 bash tests/run-codex.test.sh
-node --test tests/audit.test.mjs tests/tidy.test.mjs
+node --test tests/audit.test.mjs tests/tidy.test.mjs tests/npm.test.mjs
 claude --plugin-dir .
 ```
 
