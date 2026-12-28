@@ -157,4 +157,6 @@ node --test tests/audit.test.mjs tests/tidy.test.mjs tests/npm.test.mjs
 claude --plugin-dir .
 ```
 
+Thanks to the [LINUX DO](https://linux.do) community for its support of open source.
+
 [MIT](LICENSE). Not affiliated with Anthropic or OpenAI.
